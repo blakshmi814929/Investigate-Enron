@@ -1,6 +1,8 @@
+
 import os
 from utils.data_loader import load_dataset
 from flask import Flask, jsonify
+from werkzeug.exceptions import HTTPException
 from flask_cors import CORS
 
 from routes.email_routes import email_bp
@@ -11,6 +13,7 @@ from routes.investigation_routes import investigation_bp
 
 app = Flask(__name__)
 CORS(app)
+
 DATASET_PATH = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "maildir")
 )
@@ -38,6 +41,26 @@ def health():
         "status": "healthy",
         "project": "Investigate Enron"
     })
+
+
+@app.errorhandler(HTTPException)
+def handle_http_error(error):
+    return jsonify({
+        "status": "error",
+        "message": error.description,
+        "data": None
+    }), error.code
+
+
+@app.errorhandler(Exception)
+def handle_general_error(error):
+    app.logger.exception("Unexpected server error")
+
+    return jsonify({
+        "status": "error",
+        "message": "An unexpected server error occurred.",
+        "data": None
+    }), 500
 
 
 if __name__ == "__main__":

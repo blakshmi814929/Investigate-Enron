@@ -1,4 +1,6 @@
+
 from flask import jsonify
+
 
 def success_response(data, message="Success"):
     return jsonify({
@@ -7,9 +9,11 @@ def success_response(data, message="Success"):
         "data": data
     })
 
+
 def error_response(message, status_code=400):
     response = jsonify({
         "status": "error",
-        "message": message
+        "message": message,
+        "data": None
     })
     return response, status_code
