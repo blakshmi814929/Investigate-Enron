@@ -5,6 +5,7 @@ import re
 from utils.data_loader import get_dataset
 from functools import lru_cache
 
+
 def extract_emails(value):
     if pd.isna(value):
         return []
@@ -15,6 +16,7 @@ def extract_emails(value):
             str(value).lower()
         )
     ))
+
 
 @lru_cache(maxsize=1)
 def analyze_network():
@@ -43,12 +45,24 @@ def analyze_network():
     degree = nx.degree_centrality(graph)
 
     # Approximate betweenness for larger networks
-    betweenness = nx.betweenness_centrality(
-        graph,
-        k=min(100, graph.number_of_nodes()),
-        normalized=True,
-        seed=42
-    ) if graph.number_of_nodes() > 100 else nx.betweenness_centrality(graph)
+    if graph.number_of_nodes() > 100:
+        betweenness = nx.betweenness_centrality(
+            graph,
+            k=min(100, graph.number_of_nodes()),
+            normalized=True,
+            seed=42
+        )
+    else:
+        betweenness = nx.betweenness_centrality(graph)
+
+    # Keep only the top 20 scores for the API response
+    top_degree = dict(
+        sorted(degree.items(), key=lambda x: x[1], reverse=True)[:20]
+    )
+
+    top_betweenness = dict(
+        sorted(betweenness.items(), key=lambda x: x[1], reverse=True)[:20]
+    )
 
     return {
         "nodes": list(graph.nodes()),
@@ -61,9 +75,9 @@ def analyze_network():
             for source, target, data in graph.edges(data=True)
         ],
         "metrics": {
-            "degree_centrality": degree,
-            "betweenness_centrality": betweenness,
-            "total_employees": graph.number_of_nodes(),
+            "degree_centrality": top_degree,
+            "betweenness_centrality": top_betweenness,
+            "total_email_addresses": graph.number_of_nodes(),
             "total_connections": graph.number_of_edges()
         }
     }
