@@ -1,3 +1,4 @@
+
 # Investigate Enron – Backend API Documentation
 
 ## 1. Project Overview
@@ -19,6 +20,7 @@ The backend processes the Enron email dataset and provides APIs for:
 - Flask-CORS
 - Pandas
 - NetworkX
+- Scikit-learn
 - Enron Email Dataset
 
 ## 3. Base URL
@@ -69,10 +71,21 @@ Example:
 Returns:
 - Email addresses (nodes)
 - Communication connections (edges)
-- Degree centrality
-- Betweenness centrality
-- Total nodes
+- Top 20 degree centrality scores
+- Top 20 betweenness centrality scores
+- Total email addresses
 - Total connections
+- Edge pagination information
+
+Query parameters:
+- `page`: Edge page number (default: 1).
+- `per_page`: Edges per page (default: 100, maximum: 500).
+
+Example:
+
+`/api/network?page=1&per_page=100`
+
+All nodes and metrics are returned, while edges are paginated.
 
 ### 4.5 Anomaly Detection
 
@@ -89,7 +102,9 @@ Currently awaiting integration with Member 1's ML module.
 Combines:
 - Anomaly detection results
 - NLP email intelligence
-- Network analysis
+- Network analysis summary
+
+The response includes network metrics and node/edge counts instead of the complete network graph.
 
 Currently awaiting ML and NLP module integration.
 
@@ -104,6 +119,8 @@ Successful API responses follow this structure:
 }
 
 Email search results contain an additional nested data object with pagination information.
+
+Network analysis responses include pagination information for edges.
 
 ## 6. Dataset Information
 
@@ -134,6 +151,7 @@ Backend address:
 | Email search API | Completed |
 | Employee statistics API | Completed |
 | Network analysis API | Completed |
+| Network edge pagination | Implemented |
 | ML anomaly integration | Pending |
 | NLP intelligence integration | Pending |
 | Investigation orchestration | Structure completed; integrations pending |
