@@ -18,3 +18,28 @@ __pycache__/
 
 # IDE files
 .vscode/
+
+
+# =================================
+# AI/ML Module - InvestigateEnron
+# =================================
+
+# Python virtual environments
+ml_anomaly_detection/venv/
+ml_anomaly_detection/venv312/
+ml_anomaly_detection/.venv/
+
+# Python cache
+ml_anomaly_detection/**/__pycache__/
+ml_anomaly_detection/**/*.pyc
+
+# Jupyter temporary files
+ml_anomaly_detection/**/.ipynb_checkpoints/
+
+# Dataset archives
+ml_anomaly_detection/**/*.tar
+ml_anomaly_detection/**/*.zip
+ml_anomaly_detection/data/
+
+# Processed email data containing email bodies
+ml_anomaly_detection/outputs/processed_emails.csv
