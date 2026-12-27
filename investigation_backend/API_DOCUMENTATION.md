@@ -1,16 +1,15 @@
-
 # Investigate Enron – Backend API Documentation
 
 ## 1. Project Overview
 
 Investigate Enron is an email investigation system built using Python and Flask.
 
-The backend processes the Enron email dataset and provides APIs for:
+The backend provides APIs for:
 - Email searching and filtering
 - Employee email statistics
 - Email communication network analysis
-- Anomaly detection integration
-- NLP email intelligence integration
+- ML-based anomaly detection
+- NLP email intelligence
 - Investigation orchestration
 
 ## 2. Technologies Used
@@ -25,7 +24,7 @@ The backend processes the Enron email dataset and provides APIs for:
 
 ## 3. Base URL
 
-http://127.0.0.1:5000
+`http://127.0.0.1:5000`
 
 ## 4. API Endpoints
 
@@ -91,34 +90,50 @@ All nodes and metrics are returned, while edges are paginated.
 
 **GET** `/api/anomalies`
 
-Provides anomaly detection results.
+Returns employee-level anomaly detection results from Member 1's ML module.
 
-Currently awaiting integration with Member 1's ML module.
+The results include:
+- Employee identifier
+- Total emails
+- After-hours and weekend email activity
+- External email activity
+- Suspicious keyword frequency
+- Anomaly score
+- Anomaly classification
+
+Currently loads 150 employee records from the generated ML output.
 
 ### 4.6 Investigation Orchestration
 
 **GET** `/api/investigations`
 
 Combines:
-- Anomaly detection results
-- NLP email intelligence
+- ML anomaly detection results
+- NLP email intelligence results
 - Network analysis summary
 
-The response includes network metrics and node/edge counts instead of the complete network graph.
+The response includes anomaly records, NLP insights, network metrics, and total node/edge counts.
 
-Currently awaiting ML and NLP module integration.
+Current integrated output:
+- 150 ML anomaly records
+- 15 NLP sample insights
+- Network analysis summary
+
+Anomaly classifications and NLP risk levels indicate potential investigation leads, not confirmed fraud.
 
 ## 5. Response Format
 
 Successful API responses follow this structure:
 
+```json
 {
   "status": "success",
   "message": "Success",
   "data": {}
 }
+```
 
-Email search results contain an additional nested data object with pagination information.
+Email search results contain pagination information.
 
 Network analysis responses include pagination information for edges.
 
@@ -143,6 +158,8 @@ Backend address:
 
 `http://127.0.0.1:5000`
 
+Note: This local address is accessible from the computer running the backend. Other team members need a shared deployment or accessible network configuration to connect remotely.
+
 ## 8. Integration Status
 
 | Component | Status |
@@ -152,6 +169,8 @@ Backend address:
 | Employee statistics API | Completed |
 | Network analysis API | Completed |
 | Network edge pagination | Implemented |
-| ML anomaly integration | Pending |
-| NLP intelligence integration | Pending |
-| Investigation orchestration | Structure completed; integrations pending |
+| ML anomaly integration | Completed |
+| NLP intelligence integration | Completed |
+| Investigation orchestration | Integrated and tested |
+| Frontend integration | In progress |
+| End-to-end testing | Pending |
