@@ -1,0 +1,4 @@
+processed_emails.csv
+outputs/full_email_analysis.csv
+__pycache__/
+*.py[cod]
