@@ -1,0 +1,803 @@
+[
+  {
+    "email_id": "<12164684.1075840152346.JavaMail.evans@thyme>",
+    "sender": "lafuze@enron.com",
+    "recipient": "jeff.skilling@enron.com",
+    "subject": "",
+    "date": "Wed, 25 Apr 2001 16:44:00 -0700",
+    "extracted_keywords": "bike, ride, event, miles, austin, route, person, finish",
+    "named_entities": {
+      "PERSON": [
+        "Jeff",
+        "Jim Derrick",
+        "Austin",
+        "Nascar"
+      ],
+      "ORG": [
+        "the National Multiple Sclerosis Society",
+        "Aggie",
+        "LaGrange",
+        "Rotary Club"
+      ],
+      "MONEY": [],
+      "DATE": [
+        "Saturday",
+        "Monday",
+        "the weekend",
+        "this past weekend",
+        "the following day",
+        "Sunday",
+        "the end of the first day",
+        "the year",
+        "one week"
+      ],
+      "FIN_TERM": []
+    },
+    "detected_topic": "Topic 0: meeting / time / i'm",
+    "relevance_score": 0.7,
+    "risk_level": "High",
+    "investigation_reason": "Concealment Or Destruction (delete this email); Accounting Irregularities (Round trip)",
+    "relevant_excerpt": "...rt of my experience. I am alive and sore. If you are not interested in the report, please delete this email. First of all, for those who have pledged or already sent you checks payable to the Natio... | ...ain bike from my home to a sporting goods store to buy supplies one week before the trip. Round trip, my \"training\" ride to the sporting goods store was about 3 miles. I sufficiently realist...",
+    "summary": "Jeff--nice to see you at the bike ride on Saturday, and to meet you at the luncheon Monday honoring Jim Derrick. Thought you might be interested in the report I prepared for people who pledged to MS in connection with..."
+  },
+  {
+    "email_id": "<24915786.1075861524538.JavaMail.evans@thyme>",
+    "sender": "a..shankman@enron.com",
+    "recipient": "bill.donovan@enron.com",
+    "subject": "",
+    "date": "Tue, 20 Nov 2001 11:08:17 -0800",
+    "extracted_keywords": "sold, form, acquiring, ups, en, send copy, art, send",
+    "named_entities": {
+      "PERSON": [
+        "Bill",
+        "Ed Nayhem",
+        "Menil",
+        "Ned Rifkin",
+        "Jeff"
+      ],
+      "ORG": [
+        "Puryear",
+        "Enron",
+        "Smithsonian"
+      ],
+      "MONEY": [],
+      "DATE": [
+        "today",
+        "next week"
+      ],
+      "FIN_TERM": [
+        "write off"
+      ]
+    },
+    "detected_topic": "Topic 0: meeting / time / i'm",
+    "relevance_score": 0.7,
+    "risk_level": "High",
+    "investigation_reason": "Concealment Or Destruction (keep this confidential); Accounting Irregularities (write off)",
+    "relevant_excerpt": "...t, the Puryear (the piece on view at the Menil) was sold today to the Smithsonian. Please keep this confidential. Ned Rifkin does not know and if the buyer chooses to tell him that is fine, but this inf... | ...ncome to him) to Ed Nayhem who helped ups with the Puryear and the Oldenburg. We can also write off his fee as en expense to Enron in acquiring this art. As well, pending a condition report...",
+    "summary": "Hi Bill We need to send a form 1099 (a tax form showing income to him) to Ed Nayhem who helped ups with the Puryear and the Oldenburg. We can also write off his fee as en expense to Enron in acquiring this art. As well,..."
+  },
+  {
+    "email_id": "<16434666.1075845093516.JavaMail.evans@thyme>",
+    "sender": "james.derrick@enron.com",
+    "recipient": "blafuze@velaw.com",
+    "subject": "RE:",
+    "date": "Thu, 26 Apr 2001 09:18:35 -0700",
+    "extracted_keywords": "bike, ride, event, miles, austin, route, person, finish",
+    "named_entities": {
+      "PERSON": [
+        "Bill",
+        "Jim Jeff",
+        "Jim Derrick",
+        "Austin",
+        "Nascar"
+      ],
+      "ORG": [
+        "ADL",
+        "National Multiple Sclerosis Society",
+        "the National Multiple Sclerosis Society",
+        "Aggie",
+        "LaGrange",
+        "Rotary Club"
+      ],
+      "MONEY": [],
+      "DATE": [
+        "Saturday",
+        "Monday",
+        "the weekend",
+        "this past weekend",
+        "the following day",
+        "Sunday",
+        "the year",
+        "one week"
+      ],
+      "FIN_TERM": []
+    },
+    "detected_topic": "Topic 0: meeting / time / i'm",
+    "relevance_score": 0.7,
+    "risk_level": "High",
+    "investigation_reason": "Concealment Or Destruction (delete this email); Accounting Irregularities (Round trip)",
+    "relevant_excerpt": "...rt of my experience. I am alive and sore. If you are not interested in the report, please delete this email. First of all, for those who have pledged or already sent you checks payable to the Natio... | ...ain bike from my home to a sporting goods store to buy supplies one week before the trip. Round trip, my \"training\" ride to the sporting goods store was about 3 miles. I sufficiently realist...",
+    "summary": "Bill, thank you for your support of the ADL event, and congratulations on the succesful completion of your MS ride! All the best. Jim Jeff--nice to see you at the bike ride on Saturday, and to meet you at the luncheon..."
+  },
+  {
+    "email_id": "<5547648.1075860180916.JavaMail.evans@thyme>",
+    "sender": "paul.radous@enron.com",
+    "recipient": "mark.taylor@enron.com",
+    "subject": "Re: Smith Barney AAA Energy Fund",
+    "date": "Wed, 03 Jan 2001 11:04:00 -0800",
+    "extracted_keywords": "smith barney, barney, trade, confirmations, smith, mark, tapes, destroyed",
+    "named_entities": {
+      "PERSON": [
+        "Paul",
+        "Mark Taylor",
+        "John Arnold"
+      ],
+      "ORG": [
+        "Smith Barney AAA Energy Fund Mark",
+        "Smith Barney",
+        "Enron"
+      ],
+      "MONEY": [
+        "approximately $1MM"
+      ],
+      "DATE": [
+        "January",
+        "tomorrow"
+      ],
+      "FIN_TERM": [
+        "hedge",
+        "mark to market"
+      ]
+    },
+    "detected_topic": "Topic 6: gas / power / attached",
+    "relevance_score": 0.6,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (mark to market); Unusual Transaction Pressure (without\napproval)",
+    "relevant_excerpt": "...h the special language. I had no idea this trade existed until the c/p disagreed with our mark to market numbers. John Arnold is in discussions with the counterparty. I am supposed to be hearing... | ...close to timely on our issuance of the other confirmations. Since our traders transacted without approval, we were not prepared with the special language. I had no idea this trade existed until t...",
+    "summary": "Mark, Tanya requested that I forward the following email to you. Please contact me if I can provide any further information or assistance. Paul 01/03/2001 06:57 PM Has Mark Taylor been informed? 01/03/2001 04:53 PM A..."
+  },
+  {
+    "email_id": "<21375703.1075861072402.JavaMail.evans@thyme>",
+    "sender": "6.1594.e6-rqoc_crbykxpm9rr.1@mailb.travelocity.com",
+    "recipient": "scorman@enron.com",
+    "subject": "Real Deals From Travelocity.com",
+    "date": "Fri, 15 Mar 2002 18:07:25 -0800",
+    "extracted_keywords": "save, book, spring, travelocity, air, frontier, fares, sale",
+    "named_entities": {
+      "PERSON": [
+        "JFK",
+        "Fares Starting"
+      ],
+      "ORG": [
+        "Holland America Shipboard Credit - Get",
+        "JetBlue Airways",
+        "Hotel Monaco Locations",
+        "Companion Fare",
+        "MasterCard",
+        "Hertz Weekly Rentals - Save",
+        "Travelocity Vacations",
+        "Travelocity.com",
+        "JetBlue JetBlue",
+        "JetBlue",
+        "Frontier Offers Round-Trip",
+        "Frontier Airlines",
+        "Frontier",
+        "The Air Canada Spring &",
+        "Air Canada"
+      ],
+      "MONEY": [
+        "30",
+        "249",
+        "599",
+        "799",
+        "57",
+        "419",
+        "up to $214",
+        "500",
+        "99.95",
+        "up to $150",
+        "15",
+        "150",
+        "20",
+        "25",
+        "300",
+        "99",
+        "155",
+        "just $155"
+      ],
+      "DATE": [
+        "Spring",
+        "March 31, 2002",
+        "today",
+        "this weekend",
+        "March 21, 2002",
+        "long-weekend"
+      ],
+      "FIN_TERM": []
+    },
+    "detected_topic": "Topic 0: meeting / time / i'm",
+    "relevance_score": 0.6,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (round-trip); Unusual Transaction Pressure (immediately think the sooner you book)",
+    "relevant_excerpt": "...th JetBlue all seats are assigned, all travel is ticketless, and a Saturday-night stay or round-trip purchase is never required. Click here for details. Frontier Offers Round-Trip Fares Star... | ...e Budget Conscious Traveler? The best kept secret? Spontaneity. That's right! Most people immediately think the sooner you book, the cheaper the deal. Well, not necessarily. Last-Minute Deals can save you a bundle on...",
+    "summary": "Dear Shelley, Spring is in the air...which means spring break can't be far behind. Have you made your plans yet? Why not? Don't let the cost keep you from it--with Real Deals and Last-Minute Deals, you can still save a..."
+  },
+  {
+    "email_id": "<3783431.1075847601469.JavaMail.evans@thyme>",
+    "sender": "karen.denne@enron.com",
+    "recipient": "michael.tribolet@enron.com, steven.kean@enron.com, mark.palmer@enron.com, richard.shapiro@enron.com, james.steffes@enron.com",
+    "subject": "PG&E article",
+    "date": "Tue, 10 Apr 2001 05:54:00 -0700",
+    "extracted_keywords": "electric company, pacific gas, gas electric, electric, pacific, pg&e, gas, company",
+    "named_entities": {
+      "PERSON": [],
+      "ORG": [
+        "PG&E",
+        "Pacific Gas and Electric Company Receives Court Approval",
+        "Utility Granted Authority to Continue Efforts",
+        "Electric Company",
+        "U.S. Bankruptcy Court",
+        "Pacific Gas and Electric Company",
+        "Court",
+        "CPUC"
+      ],
+      "MONEY": [
+        "over $8.9 billion"
+      ],
+      "DATE": [
+        "Second-Day",
+        "9, 2001",
+        "today",
+        "60 day",
+        "March 27",
+        "Jan. 1, 1998",
+        "Wednesday, April 11",
+        "last summer",
+        "an additional 60 days"
+      ],
+      "FIN_TERM": []
+    },
+    "detected_topic": "Topic 6: gas / power / attached",
+    "relevance_score": 0.6,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (restate); Unusual Transaction Pressure (without approval)",
+    "relevant_excerpt": "...ay suspension of a requirement approved by the CPUC on March 27, that would force PG&E to restate all its regulatory books and accounts back to Jan. 1, 1998 in order to prolong the curren... | ...ould interfere with creditors rights and the value of PG&E's assets cannot be implemented without approval of the bankruptcy judge. At the Court's request, Pacific Gas and Electric Company and the...",
+    "summary": "Pacific Gas and Electric Company Receives Court Approval of Second-Day Motions SAN FRANCISCO--(BUSINESS WIRE)--April 9, 2001 via NewsEdge Corporation - Utility Granted Authority to Continue Efforts to Secure Natural Gas..."
+  },
+  {
+    "email_id": "<18124893.1075859804715.JavaMail.evans@thyme>",
+    "sender": "louise.kitchen@enron.com",
+    "recipient": "w.duran@enron.com, mark.haedicke@enron.com, richard.sanders@enron.com, joseph.deffner@enron.com",
+    "subject": "Just in case I go into labour - these are my current thoughts on El Paso",
+    "date": "Tue, 08 May 2001 05:49:00 -0700",
+    "extracted_keywords": "treatment, potentially, way, el paso, paso, el, contract, payment",
+    "named_entities": {
+      "PERSON": [
+        "Joe",
+        "Good Luck"
+      ],
+      "ORG": [
+        "Kilgore",
+        "PRM",
+        "Enron",
+        "V&E"
+      ],
+      "MONEY": [
+        "15"
+      ],
+      "DATE": [
+        "Wednesday",
+        "one year",
+        "six years"
+      ],
+      "FIN_TERM": [
+        "write down",
+        "swap"
+      ]
+    },
+    "detected_topic": "Topic 6: gas / power / attached",
+    "relevance_score": 0.6,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (write down); Unusual Transaction Pressure (without disclos)",
+    "relevant_excerpt": "...mplation of litigation - Attorney Client Privilege There appears to be no succinct way to write down my thoughts on where we are with El Paso but I'm going to try. Assumption: Kilgore's obje... | ...h a value to Enron of $15m. There are potential ways that we could monetize the contracts without disclosing the contract - Joe is working on these. If there is a way we can do this then our down...",
+    "summary": "Prepared in contemplation of litigation - Attorney Client Privilege There appears to be no succinct way to write down my thoughts on where we are with El Paso but I'm going to try. Assumption: Kilgore's objective:..."
+  },
+  {
+    "email_id": "<26636933.1075854364317.JavaMail.evans@thyme>",
+    "sender": "darron.giron@enron.com",
+    "recipient": "larry.hunter@enron.com, ellen.wallumrod@enron.com",
+    "subject": "Re: Audit Request procedure",
+    "date": "Fri, 09 Feb 2001 02:37:00 -0800",
+    "extracted_keywords": "requests, joe, desk, built, values, parties, we'll, specifications",
+    "named_entities": {
+      "PERSON": [
+        "Joe",
+        "Call Pat Ryder",
+        "Larry Joe Hunter",
+        "David Baumbach/HOU",
+        "Avril Forster",
+        "EnTelligence",
+        "Mark",
+        "Ellen"
+      ],
+      "ORG": [
+        "Keiser/HOU/ECT@ECT",
+        "Darron C Giron/HOU/ECT@ECT",
+        "Errol McLaughlin/Corp/Enron@ENRON",
+        "Counterparty",
+        "Desk",
+        "MTM",
+        "Delta/Vol"
+      ],
+      "MONEY": [],
+      "DATE": [],
+      "FIN_TERM": [
+        "Audit",
+        "Mark-to-Market",
+        "Delta"
+      ]
+    },
+    "detected_topic": "Topic 6: gas / power / attached",
+    "relevance_score": 0.6,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (Mark-to-Market); Unusual Transaction Pressure (back-dated)",
+    "relevant_excerpt": "...ilt to our specifications, we'll need to continue to go to the different desks to provide Mark-to-Market valuations for a Counterparty's portfolio. Desk heads, Can you provide to Ellen and mysel... | ...s these deals, but are looking to get the on-line \"EnTelligence\" built so that it carries back-dated curves that will allow us to complete these requests without taking up a Risk person's ti...",
+    "summary": "Joe, Call Pat Ryder for West desk requests. DG From: Larry Joe Hunter 02/08/2001 06:27 PM Keiser/HOU/ECT@ECT, Phillip M Love/HOU/ECT@ECT, Darron C Giron/HOU/ECT@ECT, Errol McLaughlin/Corp/Enron@ENRON, David..."
+  },
+  {
+    "email_id": "<10850116.1075852502665.JavaMail.evans@thyme>",
+    "sender": "d..steffes@enron.com",
+    "recipient": "ray.alvarez@enron.com",
+    "subject": "FW: Comments on CalPX letter to FERC, dated Aug. 10, 2001",
+    "date": "Mon, 17 Sep 2001 05:58:08 -0700",
+    "extracted_keywords": "px, calpx, calculating, refunds, sc, caiso, claim, ferc",
+    "named_entities": {
+      "PERSON": [
+        "Jim Richard",
+        "Kit Blair",
+        "Steve"
+      ],
+      "ORG": [
+        "CalPX",
+        "FERC",
+        "PX",
+        "CAISO",
+        "SC",
+        "SC Data",
+        "Tariff",
+        "State",
+        "Participants",
+        "CDWR",
+        "the PX Participants",
+        "the State of Califonria",
+        "Credit and VM"
+      ],
+      "MONEY": [
+        "$150"
+      ],
+      "DATE": [
+        "Aug. 10, 2001 Ray",
+        "February 28th---one month",
+        "January 31st",
+        "hours or days",
+        "weeks"
+      ],
+      "FIN_TERM": [
+        "FERC",
+        "mark-to-market"
+      ]
+    },
+    "detected_topic": "Topic 6: gas / power / attached",
+    "relevance_score": 0.55,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (mark-to-market); Regulatory Or Legal Exposure (FERC)",
+    "relevant_excerpt": "...e State of California? The State owes the PX, as representative for its Participants, the mark-to-market value of the contracts on January 31st, less amounts paid by CDWR to suppliers. If the PX... | FW: Comments on CalPX letter to FERC, dated Aug. 10, 2001 Ray -- I assume this makes sense and you are incorporating into the...",
+    "summary": "Ray -- I assume this makes sense and you are incorporating into the case? Jim Richard, Here are a few comments on the CalPX letter to FERC outlining the difficulties in calculating PX refunds. 1. The PX claims it is a..."
+  },
+  {
+    "email_id": "<18353012.1075862012679.JavaMail.evans@thyme>",
+    "sender": "matt.smith@enron.com",
+    "recipient": "'ball@enron.com, jeffrey.ball@csfb.com",
+    "subject": "RE: Enron fires two employees linked to partnerships [Source: IBW.COM]",
+    "date": "Thu, 08 Nov 2001 09:57:03 -0800",
+    "extracted_keywords": "reuters, partnerships, employees, treasurer, linked, sender, new york, york",
+    "named_entities": {
+      "PERSON": [
+        "Ben Glisan",
+        "Kristina Mordaunt"
+      ],
+      "ORG": [
+        "Enron",
+        "Reuters",
+        "Enron Corp.",
+        "LJM1",
+        "the New York Stock Exchange",
+        "TICKER",
+        "ENE",
+        "CREDIT SUISSE GROUP"
+      ],
+      "MONEY": [
+        "5 cents"
+      ],
+      "DATE": [
+        "this day",
+        "Nov 8",
+        "Thursday",
+        "11-08-01",
+        "2001",
+        "Thu Nov 08"
+      ],
+      "FIN_TERM": [
+        "off-balance sheet"
+      ]
+    },
+    "detected_topic": "Topic 2: recipient / intended / intended recipient",
+    "relevance_score": 0.55,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (off-balance sheet); Regulatory Or Legal Exposure (investigation, disclose)",
+    "relevant_excerpt": "...day fired its treasurer and a counsel who the company said were part-owners of one of its off-balance sheet partnerships now under investigation by U.S. regulators. Enron said it was terminating th... | ...the company said were part-owners of one of its off-balance sheet partnerships now under investigation by U.S. regulators. Enron said it was terminating the employment of Ben Glisan, managing...",
+    "summary": "ug...this day is taking forever...absolutely nothing going on here. IBW.COM] See, bad stuff. Enron fires two employees linked to partnerships NEW YORK, Nov 8 (Reuters) - Enron Corp. , the embattled energy trader, said..."
+  },
+  {
+    "email_id": "<3310230.1075862015189.JavaMail.evans@thyme>",
+    "sender": "jeffrey.ball@csfb.com",
+    "recipient": "matt.smith@enron.com",
+    "subject": "Enron fires two employees linked to partnerships [Source: IBW.COM]",
+    "date": "Thu, 08 Nov 2001 08:46:14 -0800",
+    "extracted_keywords": "reuters, partnerships, employees, treasurer, linked, sender, new york, york",
+    "named_entities": {
+      "PERSON": [
+        "Ben Glisan",
+        "Kristina Mordaunt"
+      ],
+      "ORG": [
+        "Enron",
+        "Reuters",
+        "Enron Corp.",
+        "LJM1",
+        "the New York Stock Exchange",
+        "TICKER",
+        "ENE",
+        "CREDIT SUISSE GROUP"
+      ],
+      "MONEY": [
+        "5 cents"
+      ],
+      "DATE": [
+        "Nov 8",
+        "Thursday",
+        "11-08-01",
+        "2001",
+        "Thu Nov 08"
+      ],
+      "FIN_TERM": [
+        "off-balance sheet"
+      ]
+    },
+    "detected_topic": "Topic 2: recipient / intended / intended recipient",
+    "relevance_score": 0.55,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (off-balance sheet); Regulatory Or Legal Exposure (investigation, disclose)",
+    "relevant_excerpt": "...day fired its treasurer and a counsel who the company said were part-owners of one of its off-balance sheet partnerships now under investigation by U.S. regulators. Enron said it was terminating th... | ...the company said were part-owners of one of its off-balance sheet partnerships now under investigation by U.S. regulators. Enron said it was terminating the employment of Ben Glisan, managing...",
+    "summary": "See, bad stuff. Enron fires two employees linked to partnerships NEW YORK, Nov 8 (Reuters) - Enron Corp. , the embattled energy trader, said on Thursday fired its treasurer and a counsel who the company said were..."
+  },
+  {
+    "email_id": "<1800247.1075862015214.JavaMail.evans@thyme>",
+    "sender": "jeffrey.ball@csfb.com",
+    "recipient": "matt.smith@enron.com",
+    "subject": "RE: Enron fires two employees linked to partnerships [Source:IBW .COM]",
+    "date": "Thu, 08 Nov 2001 09:58:15 -0800",
+    "extracted_keywords": "sender, recipient, reuters, intended, views, intended recipient, partnerships, copies",
+    "named_entities": {
+      "PERSON": [
+        "Ben Glisan",
+        "Kristina Mordaunt"
+      ],
+      "ORG": [
+        "Enron",
+        "Reuters",
+        "Enron Corp.",
+        "LJM1",
+        "the New York Stock Exchange",
+        "TICKER",
+        "ENE",
+        "CREDIT SUISSE GROUP"
+      ],
+      "MONEY": [
+        "5 cents"
+      ],
+      "DATE": [
+        "tomorrow",
+        "this day",
+        "Nov 8",
+        "Thursday",
+        "11-08-01",
+        "2001",
+        "Thu Nov 08"
+      ],
+      "FIN_TERM": [
+        "off-balance sheet"
+      ]
+    },
+    "detected_topic": "Topic 2: recipient / intended / intended recipient",
+    "relevance_score": 0.55,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (off-balance sheet); Regulatory Or Legal Exposure (investigation, disclose)",
+    "relevant_excerpt": "...day fired its treasurer and a counsel who the company said were part-owners of one of its off-balance sheet partnerships now under investigation by U.S. regulators. Enron said it was terminating th... | ...the company said were part-owners of one of its off-balance sheet partnerships now under investigation by U.S. regulators. Enron said it was terminating the employment of Ben Glisan, managing...",
+    "summary": "Nothing here either. Just looking forward to going home tomorrow. IBW.COM] ug...this day is taking forever...absolutely nothing going on here. IBW.COM] See, bad stuff. Enron fires two employees linked to partnerships..."
+  },
+  {
+    "email_id": "<26697429.1075852705017.JavaMail.evans@thyme>",
+    "sender": "m..schmidt@enron.com",
+    "recipient": "",
+    "subject": "Enron Mentions",
+    "date": "Tue, 23 Oct 2001 06:05:33 -0700",
+    "extracted_keywords": "sec, partnerships, dealings, fastow, wall, inquiry, wall street, stock",
+    "named_entities": {
+      "PERSON": [
+        "Milberg Weiss",
+        "Rebecca Smith",
+        "John R. Emshwiller",
+        "Andrew S. Fastow",
+        "Kenneth Lay",
+        "Fastow"
+      ],
+      "ORG": [
+        "Enron",
+        "SEC Seeks Information on Enron Dealings With Partnerships",
+        "The Wall Street Journal",
+        "New York Times",
+        "SEC",
+        "Financial Times",
+        "COMPANIES & FINANCE THE AMERICAS: Group",
+        "The Washington Post",
+        "Enron Suffers",
+        "Houston Chronicle",
+        "Minnesota Mining",
+        "GM Climb In",
+        "AMERICAS Financial Times",
+        "Enron Corp.",
+        "Dow Jones News Service",
+        "Related-Party Transactions",
+        "Writedown Unnerves Some Investors TheStreet.com",
+        "Dow Jones & Company, Inc.",
+        "the Securities and Exchange Commission",
+        "New York Stock Exchange",
+        "the Big Board's",
+        "Fastow",
+        "LJM2 Co-Investment LP",
+        "LJM2"
+      ],
+      "MONEY": [
+        "20.65",
+        "5.40",
+        "about $4 billion",
+        "about $33",
+        "$1.01 billion",
+        "$618 million",
+        "tens of millions",
+        "billions of dollars",
+        "$1.2 billion",
+        "millions of dollars"
+      ],
+      "DATE": [
+        "Oct 23, 2001",
+        "10/22/01",
+        "2nd-Quarter",
+        "10/23/2001",
+        "2001",
+        "yesterday",
+        "A week ago",
+        "third-quarter",
+        "last week",
+        "late July",
+        "last year"
+      ],
+      "FIN_TERM": [
+        "SEC",
+        "Writedown",
+        "write-off",
+        "hedge",
+        "LJM"
+      ]
+    },
+    "detected_topic": "Topic 6: gas / power / attached",
+    "relevance_score": 0.55,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (Writedown); Regulatory Or Legal Exposure (SEC, Disclosure)",
+    "relevant_excerpt": "...Bloomberg, 10/22/01 Trusts Keeping Enron Off Balance TheStreet.com, 10/22/01 Why Enron's Writedown Unnerves Some Investors TheStreet.com, 10/22/01 SEC Seeks Information on Enron Dealings W... | Enron Mentions SEC Seeks Information on Enron Dealings With Partnerships Recently Run by Fastow The Wall Str...",
+    "summary": "SEC Seeks Information on Enron Dealings With Partnerships Recently Run by Fastow The Wall Street Journal, 10/23/01 Where Did the Value Go at Enron? New York Times, 10/23/01 FRONT PAGE - FIRST SECTION: SEC probes Enron..."
+  },
+  {
+    "email_id": "<29361292.1075852704187.JavaMail.evans@thyme>",
+    "sender": "m..schmidt@enron.com",
+    "recipient": "",
+    "subject": "Enron Mentions",
+    "date": "Tue, 23 Oct 2001 10:22:28 -0700",
+    "extracted_keywords": "partnerships, jones, company, debt, short-term, billion, loan, dow jones",
+    "named_entities": {
+      "PERSON": [
+        "Reduce",
+        "Andrew Fastow",
+        "Dan Noonan",
+        "Mark Palmer",
+        "Ray Niles",
+        "Ken Lay",
+        "Zach Wagner",
+        "Edward Jones",
+        "--Michael O. Donohue",
+        "Christina Cheddar",
+        "Kenneth Lay"
+      ],
+      "ORG": [
+        "Enron Mentions Enron Asks Citigroup",
+        "Enron Corp. Cut",
+        "Edward Jones",
+        "Enron CFO",
+        "Dow Jones News Service",
+        "Enron",
+        "AFX News",
+        "SEC",
+        "National Post",
+        "City - SEC",
+        "Los Angeles Times",
+        "CFO Fastow",
+        "Bloomberg",
+        "Enron Corp.",
+        "Citigroup Inc.",
+        "the Securities and Exchange Commission",
+        "Moody's Investors Service",
+        "Citigroup",
+        "Citibank NA",
+        "Salomon Smith Barney",
+        "Cogen Technologies Inc.",
+        "Citibank",
+        "J.P. Morgan Chase & Co.",
+        "Fastow",
+        "Bloomberg Data",
+        "ENE US",
+        "DOW JONES NEWSWIRES",
+        "Dow Jones & Company, Inc.",
+        "ENE"
+      ],
+      "MONEY": [
+        "750",
+        "$750 million",
+        "$3 billion",
+        "$13 billion",
+        "$3.5 billion",
+        "23.25",
+        "21.80",
+        "1.15",
+        "$1.45 billion",
+        "$1.75 billion",
+        "$35 million",
+        "as much as $3 billion"
+      ],
+      "DATE": [
+        "2001-10-23",
+        "Oct. 23",
+        "yesterday",
+        "this year",
+        "day",
+        "Earlier this month",
+        "today",
+        "Oct. 31",
+        "1999",
+        "Earlier this week",
+        "last week",
+        "10/23/2001",
+        "2001"
+      ],
+      "FIN_TERM": [
+        "LJM",
+        "SEC",
+        "off-balance sheet",
+        "hedge"
+      ]
+    },
+    "detected_topic": "Topic 6: gas / power / attached",
+    "relevance_score": 0.55,
+    "risk_level": "High",
+    "investigation_reason": "Accounting Irregularities (off-balance sheet); Regulatory Or Legal Exposure (SEC, misleading)",
+    "relevant_excerpt": "...g company to provide additional information about the partnerships, which Enron said were off-balance sheet financing vehicles used to hedge against | ...lass action suit filed against Enron for misleading statements AFX News, 10/23/01 Word of SEC probe puts Enron into deep dive: Problems mount National Post, 10/23/01 City - SEC inquir...",
+    "summary": "Enron Asks Citigroup for $750 Mln Loan, People Say (Update1) Bloomberg, 10/23/01 Enron Corp. Cut to `Reduce' at Edward Jones Bloomberg, 10/23/01 Enron CFO: Company Has Sufficient Liquidity Dow Jones News Service,..."
+  },
+  {
+    "email_id": "<8295265.1075861577326.JavaMail.evans@thyme>",
+    "sender": "petroleumworldnews11@hotmail.com",
+    "recipient": "petroleumworldreaders@hotmail.com",
+    "subject": "petroleumworldweeklyreview",
+    "date": "Tue, 13 Nov 2001 08:25:39 -0800",
+    "extracted_keywords": "nov, image, story, oil, opec, law, venezuela, strike",
+    "named_entities": {
+      "PERSON": [
+        "Chavez",
+        "Hugo Chavez",
+        "Alvaro Silva Venezuela's",
+        "Elio Ohep",
+        "Silva",
+        "Ali Rodriguez",
+        "Venezuela Donna Hrinak",
+        "Chakib Khelil",
+        "Hamad al-Attiya",
+        "Naimi",
+        "Evanan Romero",
+        "Ali Lameda",
+        "Luis Giusti",
+        "+2.04 Venezuela",
+        "Sunset"
+      ],
+      "ORG": [
+        "Venezuela Central Bank Economic Indicators Petroleumworld Business Partners",
+        "Petroleumworld Weekly Review",
+        "Petroleumworld.com",
+        "TalCual Illustration",
+        "OPEC",
+        "Cerro Negro",
+        "National Guard",
+        "PDVSA",
+        "Non-OPEC Cooperation",
+        "IMAGE]OPEC",
+        "Sec",
+        "PDVSA Gas",
+        "AES",
+        "BBC",
+        "BBC Photo",
+        "Non-OPEC",
+        "CONAPRI",
+        "the Proposed Hydrocarbon Organic Law",
+        "the Proposed Hydrocarbon Organic Law - story",
+        "Opec Crude",
+        "AP Photo",
+        "OPINION Oil",
+        "Enron",
+        "Previous Opinion",
+        "FOCUS-ANALYSIS-RISKWATCH",
+        "Fall - Nov.10-"
+      ],
+      "MONEY": [
+        "11/02 $20.12",
+        "11/01 $ 21.18 +1.00 IPE Brent Futures Front",
+        "11/02 $21.38 +1.61",
+        "22.22",
+        "15.42",
+        "16.45",
+        "18.11"
+      ],
+      "DATE": [
+        "Nov. 05 - Nov. 11",
+        "1943",
+        "Nov. 11",
+        "last Saturday",
+        "Nov. 10 - sto",
+        "Nov. 9",
+        "December 1",
+        "Nov 9",
+        "Friday",
+        "Nov. 8 - sto",
+        "Nov. 7 - sto",
+        "Tuesday",
+        "Nov. 5 - sto ry",
+        "Nov. 5",
+        "This week",
+        "Nov. 09",
+        "Oct. 30",
+        "Nov. 8",
+        "Debacle - Nov. 8",
+        "Nov.",
+        "Sunday"
+      ],
+      "FIN_TERM": [
+        "Sec",
+        "Nymex"
+      ]
+    },
+    "detected_topic": "Topic 4: image / image image / click",
+    "relevance_score": 0.55,
+    "risk_level": "High",
+    "investigation_reason": "Concealment Or Destruction (off the record); Regulatory Or Legal Exposure (Sec)",
+    "relevant_excerpt": "...y Petroleumworld oil law draft - stories This week top ISSUES... Inside, confidential and off the record Luis Giusti back in town - story -Nov. 9 Fedecamaras full of Surprises-story -Nov. 8 Who... | ...acas, Nov. 8 - sto ry OPEC Secy Genl: OPEC Waiting For Non-OPEC Cooperation [IMAGE]OPEC's Sec. General Ali Rodriguez PETROLEUMWORLD Caracas, Nov. 8 - sto ry U.S. Ambassador back in Ve...",
+    "summary": "[IMAGE][IMAGE] [IMAGE] [IMAGE] Home [IMAGE] Events BulletinBoard Newsletter Geological Guide Contracting Guide [IMAGE] Procurement Guide Noticias- Petroleo.com News Spanish IESA Macroeconomic Data Base [IMAGE] Venezuela..."
+  }
+]
