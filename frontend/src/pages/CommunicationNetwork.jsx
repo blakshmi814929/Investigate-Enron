@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from 'react'
+import { getNetwork } from '../services/api'
 import '../App.css'
 
-const API_URL = 'http://127.0.0.1:5000/api/network'
 const PER_PAGE = 100
 const GRAPH_LIMIT = 40
 
@@ -13,56 +13,73 @@ function CommunicationNetwork() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const fetchNetwork = async (currentPage) => {
-    setLoading(true)
-    setError('')
-
-    try {
-      const response = await fetch(
-        `${API_URL}?page=${currentPage}&per_page=${PER_PAGE}`
-      )
-
-      if (!response.ok) {
-        throw new Error('Unable to fetch network information.')
-      }
-
-      const result = await response.json()
-
-      if (result.status !== 'success') {
-        throw new Error(result.message || 'Network request failed.')
-      }
-
-      setNetwork(result.data)
-
-      if (
-        selectedEmployee &&
-        !result.data.nodes.includes(selectedEmployee)
-      ) {
-        setSelectedEmployee('')
-      }
-    } catch (err) {
-      setError(
-        'Backend connection unavailable. Please check whether the backend server is running.'
-      )
-    } finally {
-      setLoading(false)
-    }
-  }
-
   useEffect(() => {
-    fetchNetwork(page)
+    let cancelled = false
+
+    async function fetchNetwork() {
+      setLoading(true)
+      setError('')
+
+      try {
+        const result = await getNetwork({
+          page,
+          per_page: PER_PAGE,
+        })
+
+        if (result.status !== 'success') {
+          throw new Error(
+            result.message || 'Network request failed.'
+          )
+        }
+
+        const data = result.data?.data ?? result.data ?? {}
+
+        if (!cancelled) {
+          setNetwork(data)
+
+          const returnedNodes = (data.nodes || []).map((node) =>
+            typeof node === 'string'
+              ? node
+              : node.email || node.id || ''
+          )
+
+          if (
+            selectedEmployee &&
+            !returnedNodes.includes(selectedEmployee)
+          ) {
+            setSelectedEmployee('')
+          }
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message || 'Unable to load network data.')
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false)
+        }
+      }
+    }
+
+    fetchNetwork()
+
+    return () => {
+      cancelled = true
+    }
   }, [page])
 
-  const nodes = network?.nodes || []
-  const edges = network?.edges || []
-  const metrics = network?.metrics || {}
-  const pagination = network?.pagination || {}
+  const nodes = (network?.nodes || []).map((node) =>
+    typeof node === 'string'
+      ? node
+      : node.email || node.id || ''
+  ).filter(Boolean)
 
-  const selectedEdges = edges.filter(
-    (edge) =>
-      edge.source === selectedEmployee ||
-      edge.target === selectedEmployee
-  )
+  const edges = network?.edges || []
+
+  // Support both nested and direct backend response structures.
+  const metrics = network?.metrics || network || {}
+
+  const pagination = network?.pagination || {}
 
   const degreeScores = Object.entries(
     metrics.degree_centrality || {}
@@ -72,13 +89,20 @@ function CommunicationNetwork() {
     metrics.betweenness_centrality || {}
   )
 
-  // Positions are calculated only for visual layout.
-  // All node labels and connections come from the backend.
+  const selectedEdges = edges.filter(
+    (edge) =>
+      edge.source === selectedEmployee ||
+      edge.target === selectedEmployee
+  )
+
+  // Positions are only for displaying the network graph.
+  // Email addresses and connections come from the backend.
   const graphNodes = nodes.slice(0, GRAPH_LIMIT)
 
   const graphPositions = graphNodes.map((email, index) => {
     const angle =
-      (2 * Math.PI * index) / Math.max(graphNodes.length, 1)
+      (2 * Math.PI * index) /
+      Math.max(graphNodes.length, 1)
 
     const radius = graphNodes.length > 12 ? 245 : 180
 
@@ -119,9 +143,14 @@ function CommunicationNetwork() {
 
       {error && (
         <section className="section">
-          <p className="no-results" role="alert">{error}</p>
+          <p className="no-results" role="alert">
+            {error}
+          </p>
 
-          <button onClick={() => fetchNetwork(page)}>
+          <button
+            type="button"
+            onClick={() => setPage((previous) => previous)}
+          >
             Retry Connection
           </button>
         </section>
@@ -133,18 +162,18 @@ function CommunicationNetwork() {
         </section>
       )}
 
-      {!loading && network && (
+      {!loading && network && !error && (
         <>
-          {/* Network statistics */}
-
           <section className="stats-grid">
             <div className="stat-card">
               <div className="stat-top">
                 <span>Email Addresses</span>
-                <span className="stat-icon blue">◎</span>
+                <span className="stat-icon blue">◉</span>
               </div>
 
-              <h2>{metrics.total_email_addresses ?? 0}</h2>
+              <h2>
+                {metrics.total_email_addresses ?? nodes.length}
+              </h2>
               <p>Total network nodes</p>
             </div>
 
@@ -154,7 +183,11 @@ function CommunicationNetwork() {
                 <span className="stat-icon purple">↔</span>
               </div>
 
-              <h2>{metrics.total_connections ?? 0}</h2>
+              <h2>
+                {metrics.total_connections ??
+                  pagination.total_edges ??
+                  edges.length}
+              </h2>
               <p>Total network connections</p>
             </div>
 
@@ -178,8 +211,6 @@ function CommunicationNetwork() {
               <p>Scores returned by backend</p>
             </div>
           </section>
-
-          {/* Network graph */}
 
           <section className="dashboard-panel network-panel">
             <div className="dashboard-panel-heading">
@@ -206,6 +237,7 @@ function CommunicationNetwork() {
                     <i className="legend-blue"></i>
                     Email address
                   </span>
+
                   <span>
                     <i className="legend-green"></i>
                     Selected address
@@ -244,9 +276,7 @@ function CommunicationNetwork() {
                           stroke={
                             highlighted ? '#2878e5' : '#9caec2'
                           }
-                          strokeWidth={
-                            highlighted ? 2.5 : 1
-                          }
+                          strokeWidth={highlighted ? 2.5 : 1}
                           opacity={highlighted ? 1 : 0.4}
                         />
                       )
@@ -285,15 +315,13 @@ function CommunicationNetwork() {
                 <p className="chart-disclaimer">
                   Showing up to {GRAPH_LIMIT} actual email addresses
                   from the API response. Connections shown are
-                  limited to the currently loaded API page and
-                  displayed graph nodes. Node positions are visual
-                  layout positions, not actual organizational locations.
+                  limited to the loaded API page and displayed graph
+                  nodes. Node positions are visual layout positions,
+                  not actual organizational locations.
                 </p>
               </>
             )}
           </section>
-
-          {/* Selected employee information */}
 
           {selectedEmployee && (
             <section className="dashboard-panel network-details">
@@ -335,8 +363,6 @@ function CommunicationNetwork() {
             </section>
           )}
 
-          {/* Centrality statistics */}
-
           <section className="network-layout">
             <div className="dashboard-panel network-panel">
               <div className="dashboard-panel-heading">
@@ -357,6 +383,7 @@ function CommunicationNetwork() {
                     <span style={{ overflowWrap: 'anywhere' }}>
                       {email}
                     </span>
+
                     <strong>{Number(score).toFixed(5)}</strong>
                   </div>
                 ))
@@ -382,14 +409,13 @@ function CommunicationNetwork() {
                     <span style={{ overflowWrap: 'anywhere' }}>
                       {email}
                     </span>
+
                     <strong>{Number(score).toFixed(5)}</strong>
                   </div>
                 ))
               )}
             </div>
           </section>
-
-          {/* Connection table */}
 
           <section className="dashboard-panel network-panel">
             <div className="dashboard-panel-heading">
@@ -431,8 +457,6 @@ function CommunicationNetwork() {
               </div>
             )}
 
-            {/* Pagination */}
-
             <div
               style={{
                 display: 'flex',
@@ -447,23 +471,29 @@ function CommunicationNetwork() {
                 Page {pagination.page ?? page} of{' '}
                 {pagination.total_pages ?? 0}
                 {' '} | Total connections:{' '}
-                {pagination.total_edges ?? 0}
+                {pagination.total_edges ?? edges.length}
               </span>
 
               <div style={{ display: 'flex', gap: '10px' }}>
                 <button
+                  type="button"
                   disabled={page <= 1 || loading}
-                  onClick={() => setPage((previous) => previous - 1)}
+                  onClick={() =>
+                    setPage((previous) => previous - 1)
+                  }
                 >
                   Previous
                 </button>
 
                 <button
+                  type="button"
                   disabled={
                     page >= (pagination.total_pages ?? 0) ||
                     loading
                   }
-                  onClick={() => setPage((previous) => previous + 1)}
+                  onClick={() =>
+                    setPage((previous) => previous + 1)
+                  }
                 >
                   Next
                 </button>

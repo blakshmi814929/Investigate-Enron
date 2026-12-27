@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import '../App.css'
+import { getEmployee } from '../services/api'
 
 function Employees() {
   const [employeeEmail, setEmployeeEmail] = useState('')
@@ -21,17 +22,7 @@ function Employees() {
     setEmployee(null)
 
     try {
-      const encodedEmail = encodeURIComponent(employeeEmail.trim())
-
-      const response = await fetch(
-        `http://127.0.0.1:5000/api/employees/${encodedEmail}`
-      )
-
-      if (!response.ok) {
-        throw new Error('Unable to retrieve employee information.')
-      }
-
-      const result = await response.json()
+      const result = await getEmployee(employeeEmail.trim())
 
       if (result.status !== 'success') {
         throw new Error(result.message || 'Employee search failed.')
@@ -43,8 +34,12 @@ function Employees() {
         setEmployee(result.data)
       }
     } catch (err) {
+      console.error('Employee API Error:', err)
+
       setError(
-        'Backend connection unavailable. Please check whether the backend server is running.'
+        err.message === 'Failed to fetch'
+          ? 'Backend connection unavailable. Please check backend access.'
+          : err.message || 'Unable to retrieve employee information.'
       )
     } finally {
       setLoading(false)
@@ -109,7 +104,7 @@ function Employees() {
                 <span>Emails Sent</span>
                 <span className="stat-icon blue">↗</span>
               </div>
-              <h2>{employee.emails_sent}</h2>
+              <h2>{employee.emails_sent ?? 0}</h2>
               <p>Emails sent by employee</p>
             </div>
 
@@ -118,7 +113,7 @@ function Employees() {
                 <span>Emails Received</span>
                 <span className="stat-icon purple">↙</span>
               </div>
-              <h2>{employee.emails_received}</h2>
+              <h2>{employee.emails_received ?? 0}</h2>
               <p>Emails received by employee</p>
             </div>
 
@@ -127,7 +122,7 @@ function Employees() {
                 <span>Total Emails</span>
                 <span className="stat-icon orange">✉</span>
               </div>
-              <h2>{employee.total_emails}</h2>
+              <h2>{employee.total_emails ?? 0}</h2>
               <p>Total communication activity</p>
             </div>
           </section>

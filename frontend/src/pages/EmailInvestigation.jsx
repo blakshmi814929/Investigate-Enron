@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
+import { getEmails } from '../services/api'
 
-const API_URL = 'http://127.0.0.1:5000/api/emails'
 const EMAILS_PER_PAGE = 20
 
 function EmailInvestigation() {
@@ -15,7 +15,7 @@ function EmailInvestigation() {
   const [appliedFilters, setAppliedFilters] = useState({
     sender: '',
     recipient: '',
-    keyword: ''
+    keyword: '',
   })
 
   const [page, setPage] = useState(1)
@@ -25,80 +25,82 @@ function EmailInvestigation() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    const fetchEmails = async () => {
+    let cancelled = false
+
+    async function fetchEmails() {
       setLoading(true)
       setError('')
 
       try {
-        const params = new URLSearchParams({
-          page: String(page),
-          per_page: String(EMAILS_PER_PAGE)
+        const result = await getEmails({
+          sender: appliedFilters.sender.trim(),
+          recipient: appliedFilters.recipient.trim(),
+          keyword: appliedFilters.keyword.trim(),
+          page,
+          per_page: EMAILS_PER_PAGE,
         })
 
-        if (appliedFilters.sender.trim()) {
-          params.append('sender', appliedFilters.sender.trim())
-        }
-
-        if (appliedFilters.recipient.trim()) {
-          params.append('recipient', appliedFilters.recipient.trim())
-        }
-
-        if (appliedFilters.keyword.trim()) {
-          params.append('keyword', appliedFilters.keyword.trim())
-        }
-
-        const response = await fetch(`${API_URL}?${params.toString()}`)
-
-        if (!response.ok) {
-          throw new Error(`Backend returned HTTP ${response.status}`)
-        }
-
-        const result = await response.json()
-
         if (result.status !== 'success') {
-          throw new Error(result.message || 'Unable to load emails.')
+          throw new Error(
+            result.message || 'Unable to load email records.'
+          )
         }
 
         const emailData = result.data?.data || []
+        const totalEmails = result.data?.total || 0
 
-        setEmails(emailData)
-        setTotal(result.data?.total || 0)
+        if (!cancelled) {
+          setEmails(emailData)
+          setTotal(totalEmails)
 
-        setSelectedEmail((previousSelected) => {
-          if (!emailData.length) return null
+          setSelectedEmail((previousSelected) => {
+            if (!emailData.length) return null
 
-          const matchingEmail = emailData.find(
-            (email) =>
-              email.message_id &&
-              email.message_id === previousSelected?.message_id
-          )
+            const matchingEmail = emailData.find(
+              (email) =>
+                email.message_id &&
+                email.message_id === previousSelected?.message_id
+            )
 
-          return matchingEmail || emailData[0]
-        })
+            return matchingEmail || emailData[0]
+          })
+        }
       } catch (err) {
-        console.error('Email API error:', err)
-        setEmails([])
-        setTotal(0)
-        setSelectedEmail(null)
-        setError(
-          'Could not connect to the email API. Make sure the Flask backend is running and the Enron dataset is available.'
-        )
+        if (!cancelled) {
+          console.error('Email API error:', err)
+
+          setEmails([])
+          setTotal(0)
+          setSelectedEmail(null)
+
+          setError(
+            err.message ||
+              'Could not connect to the email API. Check backend access.'
+          )
+        }
       } finally {
-        setLoading(false)
+        if (!cancelled) {
+          setLoading(false)
+        }
       }
     }
 
     fetchEmails()
+
+    return () => {
+      cancelled = true
+    }
   }, [page, appliedFilters])
 
   const handleSearch = (event) => {
     event.preventDefault()
 
     setPage(1)
+
     setAppliedFilters({
       sender,
       recipient,
-      keyword
+      keyword,
     })
   }
 
@@ -111,15 +113,17 @@ function EmailInvestigation() {
     setAppliedFilters({
       sender: '',
       recipient: '',
-      keyword: ''
+      keyword: '',
     })
   }
 
-  const totalPages = Math.max(1, Math.ceil(total / EMAILS_PER_PAGE))
+  const totalPages = Math.max(
+    1,
+    Math.ceil(total / EMAILS_PER_PAGE)
+  )
 
   const formatDate = (dateValue) => {
     if (!dateValue) return 'Date not available'
-
     return dateValue
   }
 
@@ -131,7 +135,8 @@ function EmailInvestigation() {
         <div>
           <h2>Email Investigation</h2>
           <p>
-            Search, review and examine communications from the Enron email dataset.
+            Search, review and examine communications from the Enron
+            email dataset.
           </p>
         </div>
 
@@ -225,6 +230,7 @@ function EmailInvestigation() {
 
               emails.map((email, index) => (
                 <button
+                  type="button"
                   key={email.message_id || `${page}-${index}`}
                   className={`email-record ${
                     selectedEmail?.message_id === email.message_id
@@ -235,7 +241,10 @@ function EmailInvestigation() {
                 >
 
                   <div className="email-record-top">
-                    <strong>{email.sender || 'Unknown sender'}</strong>
+                    <strong>
+                      {email.sender || 'Unknown sender'}
+                    </strong>
+
                     <span className="email-status">
                       Email Record
                     </span>
@@ -243,7 +252,9 @@ function EmailInvestigation() {
 
                   <h4>{email.subject || '(No subject)'}</h4>
 
-                  <p>To: {email.recipient || 'Not available'}</p>
+                  <p>
+                    To: {email.recipient || 'Not available'}
+                  </p>
 
                   <span className="email-record-date">
                     {formatDate(email.date)}
@@ -266,6 +277,7 @@ function EmailInvestigation() {
           <div className="email-pagination">
 
             <button
+              type="button"
               className="email-filter"
               disabled={page <= 1 || loading}
               onClick={() => setPage((current) => current - 1)}
@@ -278,6 +290,7 @@ function EmailInvestigation() {
             </span>
 
             <button
+              type="button"
               className="email-filter"
               disabled={page >= totalPages || loading}
               onClick={() => setPage((current) => current + 1)}
@@ -368,10 +381,10 @@ function EmailInvestigation() {
                 </div>
 
                 <p>
-                  This record was retrieved from the Enron email dataset
-                  through the backend email API. Review the sender,
-                  recipient, subject and message content as part of
-                  the investigation.
+                  This record was retrieved from the Enron email
+                  dataset through the backend email API. Review the
+                  sender, recipient, subject and message content as
+                  part of the investigation.
                 </p>
 
               </div>
@@ -403,8 +416,8 @@ function EmailInvestigation() {
 
       <p className="email-disclaimer">
         Email records are investigation data, not proof of fraud or
-        misconduct. Anomaly detection results will be displayed separately
-        when the machine learning module is integrated.
+        misconduct. Anomaly detection results are displayed separately
+        through the machine learning module.
       </p>
 
     </div>

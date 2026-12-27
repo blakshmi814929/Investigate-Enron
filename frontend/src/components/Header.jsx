@@ -13,16 +13,22 @@ function Header({ title, description }) {
 
       <div className="header-actions">
         <div className="header-search">
-          <span>⌕</span>
+          <span aria-hidden="true">⌕</span>
           <input
             type="text"
             placeholder="Search..."
             value={search}
             onChange={(event) => setSearch(event.target.value)}
+            aria-label="Search"
           />
         </div>
 
-        <button className="header-icon" title="Notifications">
+        <button
+          className="header-icon"
+          type="button"
+          title="Notifications"
+          aria-label="Notifications"
+        >
           ♧
         </button>
 

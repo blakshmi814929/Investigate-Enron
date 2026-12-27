@@ -1,228 +1,184 @@
-
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { getAnomalies } from '../services/api'
 import '../App.css'
 
 function AnomalyDetection() {
+  const [anomalies, setAnomalies] = useState([])
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('All')
-  const [selectedEmail, setSelectedEmail] = useState(null)
+  const [selectedEmployee, setSelectedEmployee] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
-  // Temporary demonstration records.
-  // These scores are illustrative, not actual ML predictions.
-  const anomalies = [
-    {
-      id: 1,
-      sender: 'employee001@enron.com',
-      recipient: 'employee002@enron.com',
-      subject: 'Unusual Trading Activity',
-      date: '2001-02-12',
-      score: 0.94,
-      status: 'High',
-      reason: 'Illustrative example of unusual communication activity.',
-    },
-    {
-      id: 2,
-      sender: 'employee003@enron.com',
-      recipient: 'employee004@enron.com',
-      subject: 'Financial Data Discussion',
-      date: '2001-03-18',
-      score: 0.78,
-      status: 'Medium',
-      reason: 'Illustrative example requiring further examination.',
-    },
-    {
-      id: 3,
-      sender: 'employee005@enron.com',
-      recipient: 'employee001@enron.com',
-      subject: 'Business Meeting',
-      date: '2001-04-05',
-      score: 0.22,
-      status: 'Low',
-      reason: 'Illustrative example with a lower anomaly score.',
-    },
-    {
-      id: 4,
-      sender: 'employee002@enron.com',
-      recipient: 'employee003@enron.com',
-      subject: 'Confidential Report',
-      date: '2001-05-21',
-      score: 0.87,
-      status: 'High',
-      reason: 'Illustrative example of a communication requiring review.',
-    },
-    {
-      id: 5,
-      sender: 'employee004@enron.com',
-      recipient: 'employee005@enron.com',
-      subject: 'Monthly Report',
-      date: '2001-06-10',
-      score: 0.45,
-      status: 'Medium',
-      reason: 'Illustrative example requiring additional context.',
-    },
-  ]
+  useEffect(() => {
+    let active = true
 
-  // Search and filter records
-  const filteredAnomalies = anomalies.filter((email) => {
-    const matchesSearch =
-      `${email.sender} ${email.recipient} ${email.subject}`
+    async function loadAnomalies() {
+      try {
+        setLoading(true)
+        setError('')
+
+        const result = await getAnomalies()
+
+        if (result.status !== 'success') {
+          throw new Error(result.message || 'Unable to load anomaly results.')
+        }
+
+        if (active) {
+          setAnomalies(Array.isArray(result.data) ? result.data : [])
+        }
+      } catch (err) {
+        if (active) setError(err.message || 'Failed to load anomaly data.')
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+
+    loadAnomalies()
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const filteredAnomalies = useMemo(() => {
+    return anomalies.filter((employee) => {
+      const matchesSearch = String(employee.employee || '')
         .toLowerCase()
         .includes(search.toLowerCase())
 
-    const matchesFilter =
-      filter === 'All' || email.status === filter
+      const matchesFilter =
+        filter === 'All' || employee.anomaly_status === filter
 
-    return matchesSearch && matchesFilter
-  })
+      return matchesSearch && matchesFilter
+    })
+  }, [anomalies, search, filter])
 
-  const highCount = anomalies.filter(
-    (email) => email.status === 'High'
+  const anomalyCount = anomalies.filter(
+    (employee) => employee.anomaly_status === 'Anomaly'
   ).length
 
-  const mediumCount = anomalies.filter(
-    (email) => email.status === 'Medium'
+  const normalCount = anomalies.filter(
+    (employee) => employee.anomaly_status === 'Normal'
   ).length
 
-  const lowCount = anomalies.filter(
-    (email) => email.status === 'Low'
-  ).length
+  const otherCount = anomalies.length - anomalyCount - normalCount
+
+  const formatNumber = (value) =>
+    Number(value || 0).toLocaleString('en-IN', {
+      maximumFractionDigits: 2,
+    })
+
+  const formatPercentage = (value) =>
+    `${Number(value || 0).toFixed(2)}%`
 
   return (
     <>
-      {/* Page introduction */}
       <section className="welcome-banner">
         <div>
           <span className="eyebrow">MACHINE LEARNING INTELLIGENCE</span>
-
           <h1>Anomaly Detection</h1>
-
           <p>
-            Identify unusual email communication patterns
-            and examine records that may require further investigation.
+            Examine employee-level email activity and identify unusual
+            communication patterns using actual machine learning results.
           </p>
         </div>
       </section>
 
-      {/* Summary cards */}
       <section className="stats-grid anomaly-stats">
-
         <div className="stat-card">
           <div className="stat-top">
-            <span>Total Records</span>
-            <span className="stat-icon blue">✉</span>
+            <span>Total Employees</span>
+            <span className="stat-icon blue">ML</span>
           </div>
-          <h2>{anomalies.length}</h2>
-          <p>Demonstration records</p>
+          <h2>{loading ? '...' : formatNumber(anomalies.length)}</h2>
+          <p>Employee records analysed</p>
         </div>
 
         <div className="stat-card">
           <div className="stat-top">
-            <span>High Priority</span>
+            <span>Anomalies</span>
             <span className="stat-icon orange">!</span>
           </div>
-          <h2>{highCount}</h2>
-          <p>Demo classification</p>
+          <h2>{loading ? '...' : formatNumber(anomalyCount)}</h2>
+          <p>Classified as anomalies</p>
         </div>
 
         <div className="stat-card">
           <div className="stat-top">
-            <span>Medium Priority</span>
-            <span className="stat-icon purple">⌕</span>
-          </div>
-          <h2>{mediumCount}</h2>
-          <p>Demo classification</p>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-top">
-            <span>Low Priority</span>
+            <span>Normal</span>
             <span className="stat-icon green">✓</span>
           </div>
-          <h2>{lowCount}</h2>
-          <p>Demo classification</p>
+          <h2>{loading ? '...' : formatNumber(normalCount)}</h2>
+          <p>Classified as normal</p>
         </div>
 
+        <div className="stat-card">
+          <div className="stat-top">
+            <span>Other Classifications</span>
+            <span className="stat-icon purple">i</span>
+          </div>
+          <h2>{loading ? '...' : formatNumber(otherCount)}</h2>
+          <p>Other or unclassified results</p>
+        </div>
       </section>
 
-      {/* Anomaly distribution */}
       <section className="section anomaly-section">
-
         <div className="section-heading">
           <div>
             <h2>Anomaly Distribution</h2>
-            <p>Distribution of demonstration anomaly scores.</p>
+            <p>Distribution based on the actual ML classification.</p>
           </div>
         </div>
 
-        <div className="anomaly-distribution">
-
-          <div className="distribution-item">
-            <div className="distribution-label">
-              <span>High Priority</span>
-              <strong>{highCount}</strong>
-            </div>
-            <div className="distribution-track">
-              <div
-                className="distribution-fill high-fill"
-                style={{
-                  width: `${(highCount / anomalies.length) * 100}%`,
-                }}
-              />
-            </div>
+        {loading ? (
+          <p>Loading anomaly distribution...</p>
+        ) : error ? (
+          <p className="no-results">{error}</p>
+        ) : anomalies.length === 0 ? (
+          <p className="no-results">No anomaly records are available.</p>
+        ) : (
+          <div className="anomaly-distribution">
+            {[
+              { label: 'Anomaly', count: anomalyCount, className: 'high-fill' },
+              { label: 'Normal', count: normalCount, className: 'low-fill' },
+              { label: 'Other', count: otherCount, className: 'medium-fill' },
+            ].map((item) => (
+              <div className="distribution-item" key={item.label}>
+                <div className="distribution-label">
+                  <span>{item.label}</span>
+                  <strong>{item.count}</strong>
+                </div>
+                <div className="distribution-track">
+                  <div
+                    className={`distribution-fill ${item.className}`}
+                    style={{
+                      width: `${(item.count / anomalies.length) * 100}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
-
-          <div className="distribution-item">
-            <div className="distribution-label">
-              <span>Medium Priority</span>
-              <strong>{mediumCount}</strong>
-            </div>
-            <div className="distribution-track">
-              <div
-                className="distribution-fill medium-fill"
-                style={{
-                  width: `${(mediumCount / anomalies.length) * 100}%`,
-                }}
-              />
-            </div>
-          </div>
-
-          <div className="distribution-item">
-            <div className="distribution-label">
-              <span>Low Priority</span>
-              <strong>{lowCount}</strong>
-            </div>
-            <div className="distribution-track">
-              <div
-                className="distribution-fill low-fill"
-                style={{
-                  width: `${(lowCount / anomalies.length) * 100}%`,
-                }}
-              />
-            </div>
-          </div>
-
-        </div>
+        )}
       </section>
 
-      {/* Anomaly records */}
       <section className="section anomaly-section">
-
         <div className="section-heading">
           <div>
-            <h2>Flagged Email Records</h2>
+            <h2>Employee Anomaly Records</h2>
             <p>
-              Search and examine records based on their
-              demonstration priority classification.
+              Search employee-level results generated by the machine learning
+              model.
             </p>
           </div>
         </div>
 
         <div className="anomaly-controls">
-
           <input
             className="employee-search"
             type="text"
-            placeholder="Search sender, recipient or subject..."
+            placeholder="Search employee..."
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
@@ -232,139 +188,119 @@ function AnomalyDetection() {
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
           >
-            <option value="All">All Priorities</option>
-            <option value="High">High Priority</option>
-            <option value="Medium">Medium Priority</option>
-            <option value="Low">Low Priority</option>
+            <option value="All">All Classifications</option>
+            <option value="Anomaly">Anomaly</option>
+            <option value="Normal">Normal</option>
           </select>
-
         </div>
 
         <div className="employee-table-wrapper">
-
-          <table className="employee-table">
-
-            <thead>
-              <tr>
-                <th>Sender</th>
-                <th>Recipient</th>
-                <th>Subject</th>
-                <th>Date</th>
-                <th>Anomaly Score</th>
-                <th>Priority</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-
-            <tbody>
-
-              {filteredAnomalies.map((email) => (
-                <tr key={email.id}>
-
-                  <td>{email.sender}</td>
-
-                  <td>{email.recipient}</td>
-
-                  <td>{email.subject}</td>
-
-                  <td>{email.date}</td>
-
-                  <td>{email.score.toFixed(2)}</td>
-
-                  <td>
-                    <span className={`anomaly-badge ${email.status.toLowerCase()}`}>
-                      {email.status}
-                    </span>
-                  </td>
-
-                  <td>
-                    <button
-                      className="email-view-button"
-                      onClick={() => setSelectedEmail(email)}
-                    >
-                      Examine
-                    </button>
-                  </td>
-
+          {loading ? (
+            <p className="no-results">Loading actual ML results...</p>
+          ) : error ? (
+            <p className="no-results">{error}</p>
+          ) : (
+            <table className="employee-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Total Emails</th>
+                  <th>Suspicious Keywords</th>
+                  <th>After-hours Emails</th>
+                  <th>Anomaly Score</th>
+                  <th>Classification</th>
+                  <th>Action</th>
                 </tr>
-              ))}
+              </thead>
 
-            </tbody>
-
-          </table>
-
-          {filteredAnomalies.length === 0 && (
-            <p className="no-results">
-              No matching records found.
-            </p>
+              <tbody>
+                {filteredAnomalies.map((employee) => (
+                  <tr key={employee.employee}>
+                    <td>{employee.employee}</td>
+                    <td>{formatNumber(employee.total_emails)}</td>
+                    <td>{formatNumber(employee.suspicious_keyword_count)}</td>
+                    <td>{formatNumber(employee.after_hours_emails)}</td>
+                    <td>{Number(employee.anomaly_score || 0).toFixed(4)}</td>
+                    <td>
+                      <span
+                        className={`anomaly-badge ${
+                          employee.anomaly_status === 'Anomaly'
+                            ? 'high'
+                            : employee.anomaly_status === 'Normal'
+                              ? 'low'
+                              : 'medium'
+                        }`}
+                      >
+                        {employee.anomaly_status || 'Unclassified'}
+                      </span>
+                    </td>
+                    <td>
+                      <button
+                        className="email-view-button"
+                        onClick={() => setSelectedEmployee(employee)}
+                      >
+                        Examine
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           )}
 
+          {!loading && !error && filteredAnomalies.length === 0 && (
+            <p className="no-results">No matching employee records found.</p>
+          )}
         </div>
 
-        <p className="demo-note">
-          Demonstration data only. Actual anomaly scores and classifications
-          must come from the trained machine learning model.
-        </p>
-
+        {!loading && !error && (
+          <p className="demo-note">
+            Displaying actual employee-level ML output. An anomaly
+            classification indicates unusual patterns and does not establish
+            fraud or employee wrongdoing.
+          </p>
+        )}
       </section>
 
-      {/* Selected record details */}
-      {selectedEmail && (
+      {selectedEmployee && (
         <section className="section anomaly-section">
-
           <div className="section-heading">
             <div>
-              <h2>Investigation Details</h2>
-              <p>Selected email examination.</p>
+              <h2>Employee Investigation Details</h2>
+              <p>Actual machine learning output for the selected employee.</p>
             </div>
 
             <button
               className="email-close-button"
-              onClick={() => setSelectedEmail(null)}
+              onClick={() => setSelectedEmployee(null)}
             >
               Close
             </button>
           </div>
 
           <div className="email-detail-content">
+            <h3>{selectedEmployee.employee}</h3>
 
-            <h3>{selectedEmail.subject}</h3>
-
-            <p>
-              <strong>Sender:</strong> {selectedEmail.sender}
-            </p>
-
-            <p>
-              <strong>Recipient:</strong> {selectedEmail.recipient}
-            </p>
-
-            <p>
-              <strong>Date:</strong> {selectedEmail.date}
-            </p>
-
-            <p>
-              <strong>Anomaly Score:</strong> {selectedEmail.score.toFixed(2)}
-            </p>
-
-            <p>
-              <strong>Priority:</strong> {selectedEmail.status}
-            </p>
-
-            <div className="email-message">
-              <h4>Reason for Review</h4>
-              <p>{selectedEmail.reason}</p>
-            </div>
+            <p><strong>Total Emails:</strong> {formatNumber(selectedEmployee.total_emails)}</p>
+            <p><strong>Anomaly Score:</strong> {Number(selectedEmployee.anomaly_score || 0).toFixed(4)}</p>
+            <p><strong>Classification:</strong> {selectedEmployee.anomaly_status}</p>
+            <p><strong>After-hours Emails:</strong> {formatNumber(selectedEmployee.after_hours_emails)}</p>
+            <p><strong>After-hours Percentage:</strong> {formatPercentage(selectedEmployee.after_hours_percentage)}</p>
+            <p><strong>Weekend Emails:</strong> {formatNumber(selectedEmployee.weekend_emails)}</p>
+            <p><strong>Weekend Percentage:</strong> {formatPercentage(selectedEmployee.weekend_percentage)}</p>
+            <p><strong>External Emails:</strong> {formatNumber(selectedEmployee.external_emails)}</p>
+            <p><strong>External Email Percentage:</strong> {formatPercentage(selectedEmployee.external_email_percentage)}</p>
+            <p><strong>Average Body Length:</strong> {formatNumber(selectedEmployee.average_body_length)}</p>
+            <p><strong>Average Recipients:</strong> {formatNumber(selectedEmployee.average_recipients)}</p>
+            <p><strong>Suspicious Keyword Count:</strong> {formatNumber(selectedEmployee.suspicious_keyword_count)}</p>
 
             <p className="demo-note">
-              An anomaly score indicates unusualness according to a model.
-              It does not establish fraud or employee wrongdoing.
+              These are model-generated indicators for further human review,
+              not proof of misconduct.
             </p>
-
           </div>
-
         </section>
       )}
-
     </>
   )
 }

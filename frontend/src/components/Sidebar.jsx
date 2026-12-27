@@ -32,7 +32,7 @@ function Sidebar({ activePage, setActivePage }) {
             }`}
             onClick={() => setActivePage(item.id)}
           >
-            <span>{item.icon}</span>
+            <span aria-hidden="true">{item.icon}</span>
             {item.label}
           </button>
         ))}
