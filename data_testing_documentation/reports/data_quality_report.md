@@ -1,23 +1,34 @@
 # Data Quality Report — Investigate Enron
 
-- **Dataset Source:** CMU Enron Email Dataset (https://www.cs.cmu.edu/~enron/)
-- **Scope Run:** 6-row smoke-test sample in Google Colab (full 1.7 GB CMU corpus not downloaded locally due to size and time limits)
-- **Original Rows:** 6
-- **Duplicates Removed:** 1
-- **Rows After Cleaning:** 5
-- **Invalid / Unparseable Dates (`NaT`):** 1
-- **Empty Bodies:** 1
-- **Unique Senders:** 5
-- **Missing Values (Raw):** `cc`: 5, `subject`: 1, `body`: 1
+- **Owner:** Lakshmi (Member 5 — Data Preparation, Testing & Documentation)
+- **Official Source:** CMU Enron Email Dataset (`https://www.cs.cmu.edu/~enron/`)
+- **Audited Integrated Outputs:** `nlp_email_intelligence/outputs/email_analysis.csv` and `ml_anomaly_detection/outputs/anomaly_results.csv`
 
-## Preprocessing Decisions
-- Standardized schema to `email_id`, `sender`, `recipient`, `cc`, `date`, `subject`, `body` plus `date_parsed`.
-- Trimmed and lowercased email addresses; replaced missing addresses with `no_address@enron.com`.
-- Parsed dates with `errors="coerce"` so malformed timestamps do not crash downstream scripts.
-- Dropped exact duplicates on `(sender, recipient, subject, body)` while preserving `email_id`.
-- Kept all names, financial terms, and transaction context intact.
+## 1. Dataset & Audit Summary
+| Metric | Value |
+|---|---|
+| Integrated NLP Email Records | 2,000 rows × 13 columns |
+| Duplicate `email_id` Count | 0 |
+| Missing `recipient` Values | 71 (3.55%) |
+| Missing `subject` Values | 26 (1.30%) |
+| Date Range Covered | Dec 1, 2000 – Oct 31, 2001 |
+| Integrated ML Employee Records | 150 employees × 13 columns |
+| ML `NaN` / `Inf` Values | 0 `NaN`, 0 `Inf` |
 
-## Visualisations
-- `chart_senders.png` — Emails per Sender (Cleaned)
-- `chart_missing.png` — Missing Values by Column (Raw)
-- `chart_activity.png` — Email Activity Over Time
+## 2. ML Anomaly Detection Summary (`model_summary.csv`)
+| Model | Normal Employees | Anomalous Employees | Anomaly Percentage |
+|---|---|---|---|
+| Isolation_Forest | 135 | 15 | 10.00% |
+| LOF | 135 | 15 | 10.00% |
+| One_Class_SVM | 134 | 16 | 10.67% |
+
+## 3. Preprocessing & Validation Decisions
+- Preserved original `email_id` values across cleaning and downstream modules (0 duplicates verified).
+- Kept financial terms, transaction references, names, and full body context intact.
+- Normalised sender/recipient email addresses (`strip().lower()`) and standardised timestamps via `pandas.to_datetime(..., errors="coerce")`.
+- Modular cleaning and validation scripts committed under `src/data_cleaning.py` and `src/data_validation.py`.
+
+## 4. Exploratory Data Analysis Charts
+- `chart_emails_per_employee.png` — Top 10 employees by emails sent (n=2,000)
+- `chart_recipients.png` — Top 10 most frequent recipients (n=2,000)
+- `chart_senders.png`, `chart_missing.png`, `chart_activity.png` — Initial EDA visuals
