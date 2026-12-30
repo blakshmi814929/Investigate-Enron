@@ -48,7 +48,7 @@ def analyze_network():
     if graph.number_of_nodes() > 100:
         betweenness = nx.betweenness_centrality(
             graph,
-            k=min(100, graph.number_of_nodes()),
+            k=min(10, graph.number_of_nodes()),
             normalized=True,
             seed=42
         )

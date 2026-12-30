@@ -1,4 +1,4 @@
 Model,Normal Employees,Anomalous Employees,Anomaly Percentage
 Isolation_Forest,135,15,10.0
 LOF,135,15,10.0
-One_Class_SVM,134,16,10.67
+One_Class_SVM,132,18,12.0

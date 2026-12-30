@@ -6,9 +6,7 @@ from email import policy
 from email.parser import BytesParser
 
 # Dataset location
-MAILDIR = Path(
-    r"E:\enron_mail_20150507.tar\enron_mail_20150507\maildir"
-)
+MAILDIR = Path(__file__).resolve().parents[2] / "maildir"
 
 # Project folders
 PROJECT_DIR = Path(__file__).resolve().parents[1]

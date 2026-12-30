@@ -30,17 +30,19 @@ def extract_features():
     )
 
     # Extract hour
-    df["hour"] = df["parsed_date"].dt.hour.fillna(-1)
+    df["hour"] = df["parsed_date"].dt.hour
 
     # After-hours email indicator
     df["after_hours"] = (
-        (df["hour"] < 8) | (df["hour"] >= 18)
+        ((df["hour"] < 8) | (df["hour"] >= 18))
+        & df["parsed_date"].notna()
     ).astype(int)
 
     # Weekend indicator
     df["weekend"] = (
-        df["parsed_date"].dt.dayofweek >= 5
-    ).fillna(False).astype(int)
+        (df["parsed_date"].dt.dayofweek >= 5)
+        & df["parsed_date"].notna()
+    ).astype(int)
 
     # Email body length
     df["body_length"] = df["body"].astype(str).str.len()
@@ -52,27 +54,34 @@ def extract_features():
     def count_recipients(value):
         if not value:
             return 0
+
         return len([
             x for x in re.split(r"[,;]", str(value))
             if x.strip()
         ])
 
-    df["recipient_count"] = (
-        df["to"].apply(count_recipients)
-    )
+    df["recipient_count"] = df["to"].apply(count_recipients)
 
     # External email indicator
     def external_email(value):
-        if not value:
+        if not value or not str(value).strip():
             return 0
 
+        recipients = [
+            email.strip().lower()
+            for email in str(value).split(",")
+            if email.strip()
+        ]
+
         return int(
-            "enron.com" not in str(value).lower()
+            any(
+                email.rsplit("@", 1)[-1] != "enron.com"
+                for email in recipients
+                if "@" in email
+            )
         )
 
-    df["external_recipient"] = (
-        df["to"].apply(external_email)
-    )
+    df["external_recipient"] = df["to"].apply(external_email)
 
     # Suspicious keyword indicator
     keywords = [

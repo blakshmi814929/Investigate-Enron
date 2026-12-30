@@ -1,45 +1,58 @@
-# Virtual environment
+
+# =================================
+# Virtual environments
+# =================================
 venv/
 investigation_backend/venv/
-
-# Dataset
-maildir/
-*.tar.gz
-
-# Processed dataset cache
-investigation_backend/cache/
-
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Environment variables
-.env
-
-# IDE files
-.vscode/
-
-
-# =================================
-# AI/ML Module - InvestigateEnron
-# =================================
-
-# Python virtual environments
 ml_anomaly_detection/venv/
 ml_anomaly_detection/venv312/
 ml_anomaly_detection/.venv/
 
-# Python cache
-ml_anomaly_detection/**/__pycache__/
-ml_anomaly_detection/**/*.pyc
-
-# Jupyter temporary files
-ml_anomaly_detection/**/.ipynb_checkpoints/
-
-# Dataset archives
+# =================================
+# Datasets
+# =================================
+maildir/
+*.tar.gz
 ml_anomaly_detection/**/*.tar
 ml_anomaly_detection/**/*.zip
 ml_anomaly_detection/data/
 
-# Processed email data containing email bodies
+# =================================
+# Processed datasets and caches
+# =================================
+investigation_backend/cache/
 ml_anomaly_detection/outputs/processed_emails.csv
+
+# =================================
+# NLP generated full dataset output
+# =================================
+nlp_email_intelligence/outputs/full_email_analysis.csv
+
+# =================================
+# Local backups
+# =================================
+nlp_email_intelligence/outputs_backup_*/
+nlp_email_intelligence/src/*.backup
+
+# =================================
+# Python cache
+# =================================
+__pycache__/
+*.py[cod]
+ml_anomaly_detection/**/__pycache__/
+ml_anomaly_detection/**/*.pyc
+
+# =================================
+# Jupyter temporary files
+# =================================
+ml_anomaly_detection/**/.ipynb_checkpoints/
+
+# =================================
+# Environment variables
+# =================================
+.env
+
+# =================================
+# IDE files
+# =================================
+.vscode/

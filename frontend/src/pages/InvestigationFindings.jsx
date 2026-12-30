@@ -117,6 +117,10 @@ function InvestigationFindings() {
     return Number(value || 0).toLocaleString()
   }
 
+  function handleView(record) {
+    setSelectedId(record.id)
+  }
+
   return (
     <div className="findings-page">
       <section className="findings-welcome">
@@ -199,204 +203,204 @@ function InvestigationFindings() {
       )}
 
       {!loading && !error && (
-        <>
-          <section className="findings-layout">
-            <div className="dashboard-panel findings-table-panel">
-              <div className="dashboard-panel-heading">
-                <div>
-                  <h2>Investigation Evidence</h2>
-                  <p>Search and examine actual model results.</p>
-                </div>
-                <span className="chart-period">Live API Data</span>
+        <section className="findings-layout">
+          <div className="dashboard-panel findings-table-panel">
+            <div className="dashboard-panel-heading">
+              <div>
+                <h2>Investigation Evidence</h2>
+                <p>Search and examine actual model results.</p>
               </div>
-
-              <input
-                className="employee-search"
-                placeholder="Search employee, email, subject or classification..."
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-              />
-
-              <div className="priority-filters">
-                {['All', 'ML Anomaly', 'NLP Intelligence'].map((item) => (
-                  <button
-                    key={item}
-                    className={`priority-filter ${
-                      category === item ? 'selected' : ''
-                    }`}
-                    onClick={() => setCategory(item)}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-
-              <div className="employee-table-wrapper">
-                <table className="employee-table">
-                  <thead>
-                    <tr>
-                      <th>Record ID</th>
-                      <th>Evidence</th>
-                      <th>Source</th>
-                      <th>Type</th>
-                      <th>Classification</th>
-                      <th>Details</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {filteredRecords.map((record) => (
-                      <tr key={record.id}>
-                        <td>{record.id}</td>
-                        <td>{record.title}</td>
-                        <td>{record.source}</td>
-                        <td>{record.type}</td>
-                        <td>{record.classification}</td>
-                        <td>
-                          <button
-                            className="view-finding-button"
-                            onClick={() => setSelectedId(record.id)}
-                          >
-                            View
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-
-                {filteredRecords.length === 0 && (
-                  <p className="no-results">
-                    No matching evidence records found.
-                  </p>
-                )}
-              </div>
+              <span className="chart-period">Live API Data</span>
             </div>
 
-            <div className="dashboard-panel finding-details">
-              <div className="dashboard-panel-heading">
-                <div>
-                  <h2>Evidence Details</h2>
-                  <p>Selected model result</p>
-                </div>
-              </div>
+            <input
+              className="employee-search"
+              placeholder="Search employee, email, subject or classification..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
 
-              {selectedRecord ? (
-                <>
-                  <span className="finding-id">{selectedRecord.id}</span>
+            <div className="priority-filters">
+              {['All', 'ML Anomaly', 'NLP Intelligence'].map((item) => (
+                <button
+                  type="button"
+                  key={item}
+                  className={`priority-filter ${
+                    category === item ? 'selected' : ''
+                  }`}
+                  onClick={() => setCategory(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
 
-                  <h3>{selectedRecord.title}</h3>
+            <div className="employee-table-wrapper">
+              <table className="employee-table">
+                <thead>
+                  <tr>
+                    <th>Record ID</th>
+                    <th>Evidence</th>
+                    <th>Source</th>
+                    <th>Type</th>
+                    <th>Classification</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
 
-                  <div className="finding-detail-row">
-                    <span>Evidence Type</span>
-                    <strong>{selectedRecord.type}</strong>
-                  </div>
+                <tbody>
+                  {filteredRecords.map((record) => (
+                    <tr key={record.id}>
+                      <td>{record.id}</td>
+                      <td>{record.title}</td>
+                      <td>{record.source}</td>
+                      <td>{record.type}</td>
+                      <td>{record.classification}</td>
+                      <td>
+                        <button
+                          type="button"
+                          className="view-finding-button"
+                          onClick={() => handleView(record)}
+                        >
+                          View
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
 
-                  <div className="finding-detail-row">
-                    <span>Source</span>
-                    <strong>{selectedRecord.source}</strong>
-                  </div>
-
-                  <div className="finding-detail-row">
-                    <span>Classification</span>
-                    <strong>{selectedRecord.classification}</strong>
-                  </div>
-
-                  <h4>Evidence Summary</h4>
-                  <p className="finding-evidence">
-                    {selectedRecord.summary}
-                  </p>
-
-                  {selectedRecord.type === 'ML Anomaly' && (
-                    <>
-                      <div className="finding-detail-row">
-                        <span>Total Emails</span>
-                        <strong>
-                          {formatNumber(selectedRecord.details.total_emails)}
-                        </strong>
-                      </div>
-
-                      <div className="finding-detail-row">
-                        <span>After-hours Emails</span>
-                        <strong>
-                          {formatNumber(selectedRecord.details.after_hours_emails)}
-                        </strong>
-                      </div>
-
-                      <div className="finding-detail-row">
-                        <span>Weekend Emails</span>
-                        <strong>
-                          {formatNumber(selectedRecord.details.weekend_emails)}
-                        </strong>
-                      </div>
-
-                      <div className="finding-detail-row">
-                        <span>Anomaly Score</span>
-                        <strong>
-                          {selectedRecord.details.anomaly_score ?? 'Not available'}
-                        </strong>
-                      </div>
-
-                      <div className="finding-detail-row">
-                        <span>External Email Percentage</span>
-                        <strong>
-                          {selectedRecord.details.external_email_percentage ?? 'Not available'}
-                        </strong>
-                      </div>
-                    </>
-                  )}
-
-                  {selectedRecord.type === 'NLP Intelligence' && (
-                    <>
-                      <div className="finding-detail-row">
-                        <span>Risk Level</span>
-                        <strong>
-                          {selectedRecord.details.risk_level || 'Not available'}
-                        </strong>
-                      </div>
-
-                      <div className="finding-detail-row">
-                        <span>Detected Topic</span>
-                        <strong>
-                          {selectedRecord.details.detected_topic || 'Not available'}
-                        </strong>
-                      </div>
-
-                      <div className="finding-detail-row">
-                        <span>Relevance Score</span>
-                        <strong>
-                          {selectedRecord.details.relevance_score ?? 'Not available'}
-                        </strong>
-                      </div>
-
-                      <h4>Investigation Reason</h4>
-                      <p className="finding-evidence">
-                        {selectedRecord.details.investigation_reason ||
-                          'No investigation reason available.'}
-                      </p>
-
-                      <h4>Relevant Email Excerpt</h4>
-                      <p className="finding-evidence">
-                        {selectedRecord.details.relevant_excerpt ||
-                          'No excerpt available.'}
-                      </p>
-                    </>
-                  )}
-
-                  <div className="finding-caution">
-                    A model classification is an investigative lead,
-                    not proof of fraud or individual wrongdoing.
-                    Human review and supporting evidence are required.
-                  </div>
-                </>
-              ) : (
+              {filteredRecords.length === 0 && (
                 <p className="no-results">
-                  Select an evidence record to view its details.
+                  No matching evidence records found.
                 </p>
               )}
             </div>
-          </section>
-        </>
+          </div>
+
+          <div className="dashboard-panel finding-details">
+            <div className="dashboard-panel-heading">
+              <div>
+                <h2>Evidence Details</h2>
+                <p>Selected model result</p>
+              </div>
+            </div>
+
+            {selectedRecord ? (
+              <>
+                <span className="finding-id">{selectedRecord.id}</span>
+
+                <h3>{selectedRecord.title}</h3>
+
+                <div className="finding-detail-row">
+                  <span>Evidence Type</span>
+                  <strong>{selectedRecord.type}</strong>
+                </div>
+
+                <div className="finding-detail-row">
+                  <span>Source</span>
+                  <strong>{selectedRecord.source}</strong>
+                </div>
+
+                <div className="finding-detail-row">
+                  <span>Classification</span>
+                  <strong>{selectedRecord.classification}</strong>
+                </div>
+
+                <h4>Evidence Summary</h4>
+                <p className="finding-evidence">
+                  {selectedRecord.summary}
+                </p>
+
+                {selectedRecord.type === 'ML Anomaly' && (
+                  <>
+                    <div className="finding-detail-row">
+                      <span>Total Emails</span>
+                      <strong>
+                        {formatNumber(selectedRecord.details.total_emails)}
+                      </strong>
+                    </div>
+
+                    <div className="finding-detail-row">
+                      <span>After-hours Emails</span>
+                      <strong>
+                        {formatNumber(selectedRecord.details.after_hours_emails)}
+                      </strong>
+                    </div>
+
+                    <div className="finding-detail-row">
+                      <span>Weekend Emails</span>
+                      <strong>
+                        {formatNumber(selectedRecord.details.weekend_emails)}
+                      </strong>
+                    </div>
+
+                    <div className="finding-detail-row">
+                      <span>Anomaly Score</span>
+                      <strong>
+                        {selectedRecord.details.anomaly_score ?? 'Not available'}
+                      </strong>
+                    </div>
+
+                    <div className="finding-detail-row">
+                      <span>External Email Percentage</span>
+                      <strong>
+                        {selectedRecord.details.external_email_percentage ?? 'Not available'}
+                      </strong>
+                    </div>
+                  </>
+                )}
+
+                {selectedRecord.type === 'NLP Intelligence' && (
+                  <>
+                    <div className="finding-detail-row">
+                      <span>Risk Level</span>
+                      <strong>
+                        {selectedRecord.details.risk_level || 'Not available'}
+                      </strong>
+                    </div>
+
+                    <div className="finding-detail-row">
+                      <span>Detected Topic</span>
+                      <strong>
+                        {selectedRecord.details.detected_topic || 'Not available'}
+                      </strong>
+                    </div>
+
+                    <div className="finding-detail-row">
+                      <span>Relevance Score</span>
+                      <strong>
+                        {selectedRecord.details.relevance_score ?? 'Not available'}
+                      </strong>
+                    </div>
+
+                    <h4>Investigation Reason</h4>
+                    <p className="finding-evidence">
+                      {selectedRecord.details.investigation_reason ||
+                        'No investigation reason available.'}
+                    </p>
+
+                    <h4>Relevant Email Excerpt</h4>
+                    <p className="finding-evidence">
+                      {selectedRecord.details.relevant_excerpt ||
+                        'No excerpt available.'}
+                    </p>
+                  </>
+                )}
+
+                <div className="finding-caution">
+                  A model classification is an investigative lead,
+                  not proof of fraud or individual wrongdoing.
+                  Human review and supporting evidence are required.
+                </div>
+              </>
+            ) : (
+              <p className="no-results">
+                Select an evidence record to view its details.
+              </p>
+            )}
+          </div>
+        </section>
       )}
 
       <p className="chart-disclaimer">
