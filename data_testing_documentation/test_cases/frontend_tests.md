@@ -1,11 +1,14 @@
 # Frontend & End-to-End Test Cases
 
-- **Scope:** Dashboard UI, charts, navigation, and 8-step investigation flow
-- **Status:** Pending Live Integration
+## Environment Notes
+- **Frontend Location:** `frontend/` (React + Vite)
+- **Testing Status:** Live UI and end-to-end integration tests are currently blocked by the backend startup failure (`BE-01`: `FileNotFoundError` on hardcoded `../maildir` in `investigation_backend/app.py`).
 
-| ID | Test Area | Expected Result | Actual Result | Status |
-|---|---|---|---|---|
-| FE-01 | Dashboard statistics & charts | Charts and KPIs match backend API outputs | Not yet executed | Pending Live Integration |
-| FE-02 | Search & filters | Employee/email search and filters update results cleanly | Not yet executed | Pending Live Integration |
-| FE-03 | Page navigation | Transitions between views work without broken routes | Not yet executed | Pending Live Integration |
-| E2E-01 | 8-step investigation workflow | Dashboard -> employee search -> activity -> emails -> anomalies -> NLP -> network -> combined findings | Not yet executed | Pending Live Integration |
+## Test Results
+
+| Test ID | Test Case | Expected Result | Actual Result | Status |
+| --- | --- | --- | --- | --- |
+| **FE-01** | Dashboard load & layout rendering | Loads cleanly with summary cards and navigation | Blocked by backend startup crash (`BE-01`) | **Pending Live Integration** |
+| **FE-02** | Anomaly detection table & filters | Displays 150 employee anomaly records from backend API | Blocked by backend startup crash (`BE-01`) | **Pending Live Integration** |
+| **FE-03** | NLP email intelligence view | Displays email analysis metrics and charts from backend API | Blocked by backend startup crash (`BE-01`) | **Pending Live Integration** |
+| **E2E-01** | Full frontend-to-backend integration flow | UI fetches live JSON from Flask API and renders without console/network errors | Blocked by backend startup crash (`BE-01`) and Python 3.11 dependency pin mismatch in `requirements.txt` | **Pending Live Integration** |
