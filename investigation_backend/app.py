@@ -14,11 +14,14 @@ from routes.investigation_routes import investigation_bp
 app = Flask(__name__)
 CORS(app)
 
-DATASET_PATH = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "maildir")
+CACHE_PATH = os.path.join(
+    os.path.dirname(__file__), "cache", "enron_emails.pkl"
 )
 
-load_dataset(DATASET_PATH)
+if os.path.exists(CACHE_PATH):
+    load_dataset("")
+else:
+    print("Dataset cache not found. Running in demo mode.")
 
 app.register_blueprint(email_bp)
 app.register_blueprint(employee_bp)
