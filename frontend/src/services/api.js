@@ -1,7 +1,5 @@
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'https://investigate-enron.onrender.com'
-// Common function for communicating with Flask
+const API_BASE_URL = 'https://investigate-enron.onrender.com'// Common function for communicating with Flask
 async function apiRequest(endpoint) {
   try {
     const response = await fetch(`${API_BASE_URL}${endpoint}`)
