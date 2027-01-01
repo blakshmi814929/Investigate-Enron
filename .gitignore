@@ -56,3 +56,5 @@ ml_anomaly_detection/**/.ipynb_checkpoints/
 # IDE files
 # =================================
 .vscode/
+
+investigation_backend/data/emails.db

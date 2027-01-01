@@ -1,60 +1,102 @@
-from utils.data_loader import get_dataset
+
+import os
+import sqlite3
+import gzip
+import shutil
+import tempfile
+
 from utils.email_cleaner import clean_email_body
+
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOCAL_DB = os.path.join(BASE_DIR, "data", "emails.db")
+COMPRESSED_DB = os.path.join(BASE_DIR, "data", "emails.db.gz")
+DEPLOY_DB = os.path.join(tempfile.gettempdir(), "investigate_enron_emails.db")
+
+
+def get_database_path():
+    if os.path.exists(LOCAL_DB):
+        return LOCAL_DB
+
+    if os.path.exists(DEPLOY_DB):
+        return DEPLOY_DB
+
+    if not os.path.exists(COMPRESSED_DB):
+        return None
+
+    with gzip.open(COMPRESSED_DB, "rb") as source:
+        with open(DEPLOY_DB, "wb") as destination:
+            shutil.copyfileobj(source, destination)
+
+    return DEPLOY_DB
 
 
 def search_emails(sender=None, recipient=None, keyword=None,
                   page=1, per_page=20):
 
-    emails = get_dataset()
+    db_path = get_database_path()
 
-    if emails is None:
+    if not db_path:
         return {"data": [], "total": 0, "page": page}
 
-    results = emails
+    conditions = []
+    params = []
 
     if sender:
-        results = results[
-            results["sender"].str.contains(
-                sender, case=False, na=False, regex=False
-            )
-        ]
+        conditions.append("instr(lower(sender), lower(?)) > 0")
+        params.append(sender)
 
     if recipient:
-        results = results[
-            results["recipient"].str.contains(
-                recipient, case=False, na=False, regex=False
-            )
-        ]
+        conditions.append("instr(lower(recipient), lower(?)) > 0")
+        params.append(recipient)
 
     if keyword:
-        results = results[
-            results["subject"].str.contains(
-                keyword, case=False, na=False, regex=False
-            )
-            | results["body"].str.contains(
-                keyword, case=False, na=False, regex=False
-            )
-        ]
+        conditions.append(
+            "(instr(lower(subject), lower(?)) > 0 "
+            "OR instr(lower(body), lower(?)) > 0)"
+        )
+        params.extend([keyword, keyword])
 
-    total = len(results)
-
-    start = (page - 1) * per_page
-    end = start + per_page
-
-    data = results.iloc[start:end].copy()
-
-    # Clean only the API preview, not the original dataset
-    data["body_preview"] = data["body"].apply(
-    lambda body: clean_email_body(body)[:500] + (
-        "..." if len(clean_email_body(body)) > 500 else ""
+    where_clause = (
+        "WHERE " + " AND ".join(conditions)
+        if conditions else ""
     )
-)
 
-    # Keep the original body unchanged in the dataset
-    data = data.drop(columns=["body"])
+    with sqlite3.connect(db_path) as db:
+        db.row_factory = sqlite3.Row
+
+        total = db.execute(
+            f"SELECT COUNT(*) FROM emails {where_clause}",
+            params
+        ).fetchone()[0]
+
+        offset = (page - 1) * per_page
+
+        rows = db.execute(
+            f"""
+            SELECT message_id, date, sender, recipient, subject, body
+            FROM emails
+            {where_clause}
+            LIMIT ? OFFSET ?
+            """,
+            params + [per_page, offset]
+        ).fetchall()
+
+    data = []
+
+    for row in rows:
+        email = dict(row)
+        body = email.pop("body") or ""
+        cleaned = clean_email_body(body)
+
+        email["body_preview"] = (
+            cleaned[:500] + ("..." if len(cleaned) > 500 else "")
+        )
+
+        data.append(email)
 
     return {
-        "data": data.to_dict(orient="records"),
+        "data": data,
         "total": total,
         "page": page,
         "per_page": per_page
