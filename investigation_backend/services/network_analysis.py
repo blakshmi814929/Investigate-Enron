@@ -2,8 +2,17 @@
 import networkx as nx
 import pandas as pd
 import re
-from utils.data_loader import get_dataset
+import os
+import json
+import gzip
 from functools import lru_cache
+from utils.data_loader import get_dataset
+
+SNAPSHOT_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)),
+    "data",
+    "network_snapshot.json.gz"
+)
 
 
 def extract_emails(value):
@@ -20,6 +29,15 @@ def extract_emails(value):
 
 @lru_cache(maxsize=1)
 def analyze_network():
+
+    # Load precomputed network snapshot when available
+    if os.path.exists(SNAPSHOT_PATH):
+        with gzip.open(
+            SNAPSHOT_PATH, "rt", encoding="utf-8"
+        ) as file:
+            return json.load(file)
+
+    # Otherwise generate network from the local dataset
     emails = get_dataset()
 
     if emails is None or emails.empty:
@@ -44,7 +62,6 @@ def analyze_network():
 
     degree = nx.degree_centrality(graph)
 
-    # Approximate betweenness for larger networks
     if graph.number_of_nodes() > 100:
         betweenness = nx.betweenness_centrality(
             graph,
@@ -55,7 +72,6 @@ def analyze_network():
     else:
         betweenness = nx.betweenness_centrality(graph)
 
-    # Keep only the top 20 scores for the API response
     top_degree = dict(
         sorted(degree.items(), key=lambda x: x[1], reverse=True)[:20]
     )
