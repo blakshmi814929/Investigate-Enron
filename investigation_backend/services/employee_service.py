@@ -1,34 +1,35 @@
-import re
-from utils.data_loader import get_dataset
+
+import sqlite3
+
+from services.email_service import get_database_path
 
 
 def get_employee_details(employee_email):
-    emails = get_dataset()
+    db_path = get_database_path()
 
-    if emails is None:
+    if not db_path:
         return {}
 
-    pattern = (
-        r'(?<![\w.+-])'
-        + re.escape(employee_email)
-        + r'(?![\w.-])'
-    )
+    with sqlite3.connect(db_path) as db:
+        sent = db.execute(
+            """
+            SELECT COUNT(*) FROM emails
+            WHERE instr(lower(sender), lower(?)) > 0
+            """,
+            (employee_email,)
+        ).fetchone()[0]
 
-    sent = emails[
-        emails["sender"].str.contains(
-            pattern, case=False, na=False, regex=True
-        )
-    ]
-
-    received = emails[
-        emails["recipient"].str.contains(
-            pattern, case=False, na=False, regex=True
-        )
-    ]
+        received = db.execute(
+            """
+            SELECT COUNT(*) FROM emails
+            WHERE instr(lower(recipient), lower(?)) > 0
+            """,
+            (employee_email,)
+        ).fetchone()[0]
 
     return {
         "employee": employee_email,
-        "emails_sent": len(sent),
-        "emails_received": len(received),
-        "total_emails": len(sent) + len(received)
+        "emails_sent": sent,
+        "emails_received": received,
+        "total_emails": sent + received
     }
